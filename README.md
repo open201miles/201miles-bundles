@@ -3,7 +3,7 @@
 
 # bundles
 
-The recipe layer of the ellmos ecosystem: bundle manifests, catalogues, and composition
+The recipe layer of the open201miles ecosystem (mile201): bundle manifests, catalogues, and composition
 knowledge.
 
 [![CI](https://github.com/open201miles/201miles-bundles/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/201miles-bundles/actions/workflows/ci.yml)
@@ -15,7 +15,7 @@ knowledge.
 [![Schema: v1](https://img.shields.io/badge/schema-ellmos.bundle.v1-blueviolet.svg)](contracts/bundle-family-contract.v1.json)
 [![Status: Public Release](https://img.shields.io/badge/status-public%20release-success.svg)](README.md#read-this-first-what-a-bundle-is-and-what-it-is-not)
 [![llms.txt](https://img.shields.io/badge/llms.txt-ready-blue.svg)](llms.txt)
-[![Ecosystem: ellmos-ai](https://img.shields.io/badge/ecosystem-ellmos--ai-orange.svg)](https://github.com/ellmos-ai)
+[![Ecosystem: open201miles](https://img.shields.io/badge/ecosystem-open201miles-orange.svg)](https://github.com/open201miles)
 
 *[Deutsch](README_de.md)*
 
@@ -37,7 +37,7 @@ They are machine-readable and you can compute with them — but nothing here sta
 
 There is no installer yet and no runtime of our own yet, so a recipe is executed by an agent CLI
 you already run. The full system that will eventually consume these recipes is built in a
-separate repository, **open-ocean**. Keeping the two apart is deliberate: the recipes are ready
+separate repository, the [**201miles-adaptive-installer**](https://github.com/open201miles/201miles-adaptive-installer). Keeping the two apart is deliberate: the recipes are ready
 months before the system is, and a repository that shipped recipes under the system's name would
 be promising something that does not exist yet.
 
@@ -83,12 +83,12 @@ short and long, access to an agent, selection knowledge, and a way to acquire kn
 | `ellmos-finance-assist-bundle` | domain | uas | 3 |
 | `ellmos-knowledge-search-choice-bundle` | choice | — | 1 |
 
-**Host — where the rings run.** The local host of an OCEAN system in its BACH edition. A composition
+**Host — where the rings run.** The local host of a mile201 system in its legacy mile200 edition (formerly BACH). A composition
 combines its capability bundles with exactly one host.
 
 | Bundle | Class | Pillar | Components | What it carries |
 |---|---|---|---|---|
-| `ocean-local-bach-host` | platform | control | 3 | the BACH runtime and the shared operator GUI it serves |
+| `ocean-local-bach-host` | platform | control | 3 | the mile200 runtime (formerly BACH) and the shared operator GUI it serves |
 
 67 component slots in total. `manifests/bundles.catalog.v1.json` is the index.
 
@@ -111,7 +111,7 @@ having, so those wait rather than ship diminished.
 
 ## Composition lifecycle & runtime execution
 
-A bundle manifest is executed by an agent runtime (such as `open-ocean` or an agent CLI) through a deterministic, four-stage composition process:
+A bundle manifest is executed by an agent runtime (such as the `201miles-adaptive-installer` or an agent CLI) through a deterministic, four-stage composition process:
 
 ```mermaid
 sequenceDiagram
@@ -120,7 +120,7 @@ sequenceDiagram
     participant Catalog as Manifest Catalog
     participant Manifest as Bundle Manifest
     participant Graph as Capability Resolver
-    participant Runtime as Agent Runtime (open-ocean)
+    participant Runtime as Agent Runtime (adaptive installer)
 
     Developer ->> Catalog: Request bundle (e.g. ellmos-working-memory-bundle)
     Catalog -->> Developer: Return manifest reference and schema (v1)
@@ -138,7 +138,7 @@ sequenceDiagram
 1. **Discovery & Verification**: The caller queries `manifests/bundles.catalog.v1.json`, retrieves the target bundle manifest, and validates its cryptographic `content_hash` against the declared schema specifications (`ellmos.bundle.v1`).
 2. **Capability Graph Construction**: The resolver maps all component entries (`modules`, `skills`, `access surfaces`, `software apps`) and builds a directed acyclic graph of `provides` and `consumes` dependencies.
 3. **Choice & Constraint Resolution**: Where `choice_groups` exist, the resolver selects the best-fitting concrete component according to environment constraints and available host permissions.
-4. **Runtime Activation**: The caller or consuming runtime (`open-ocean`) instantiates the resolved components in topological order, binding APIs and user surfaces to form a cohesive agent swarm.
+4. **Runtime Activation**: The caller or consuming runtime (`201miles-adaptive-installer`) instantiates the resolved components in topological order, binding APIs and user surfaces to form a cohesive agent swarm.
 
 ## Status: the traffic light
 
@@ -261,7 +261,7 @@ every banner in it.
 <p>
   <a href="docs/bundles/ellmos-agents-bundle.md"><img src="assets/banners/ellmos-agents-bundle.svg" width="404" alt="Agents Bundle — clear water"></a>
   <a href="docs/bundles/ellmos-coordination-choice-bundle.md"><img src="assets/banners/ellmos-coordination-choice-bundle.svg" width="404" alt="Coordination Choice Bundle — clear water"></a>
-  <a href="docs/bundles/ocean-local-bach-host.md"><img src="assets/banners/ocean-local-bach-host.svg" width="404" alt="OCEAN Local BACH Host — clear water"></a>
+  <a href="docs/bundles/ocean-local-bach-host.md"><img src="assets/banners/ocean-local-bach-host.svg" width="404" alt="mile201 Local Host (mile200) — clear water"></a>
 </p>
 
 **The harbour — `uas`**

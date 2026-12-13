@@ -3,7 +3,7 @@
 
 # bundles
 
-Die Rezept-Schicht des ellmos-Ökosystems: Bundle-Manifeste, Kataloge und Kompositionswissen.
+Die Rezept-Schicht des open201miles-Ökosystems (mile201): Bundle-Manifeste, Kataloge und Kompositionswissen.
 
 [![CI](https://github.com/open201miles/201miles-bundles/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/201miles-bundles/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
@@ -14,7 +14,7 @@ Die Rezept-Schicht des ellmos-Ökosystems: Bundle-Manifeste, Kataloge und Kompos
 [![Schema: v1](https://img.shields.io/badge/Schema-ellmos.bundle.v1-blueviolet.svg)](contracts/bundle-family-contract.v1.json)
 [![Status: Öffentliche Freigabe](https://img.shields.io/badge/Status-%C3%96ffentliche%20Freigabe-success.svg)](README_de.md#zuerst-lesen-was-ein-bundle-ist-und-was-nicht)
 [![llms.txt](https://img.shields.io/badge/llms.txt-bereit-blue.svg)](llms.txt)
-[![Ökosystem: ellmos-ai](https://img.shields.io/badge/%C3%96kosystem-ellmos--ai-orange.svg)](https://github.com/ellmos-ai)
+[![Ökosystem: open201miles](https://img.shields.io/badge/%C3%96kosystem-open201miles-orange.svg)](https://github.com/open201miles)
 
 *[English](README.md)*
 
@@ -38,7 +38,7 @@ hier startet nichts.
 
 Einen Installer gibt es noch nicht und eine eigene Laufzeit auch nicht; ein Rezept wird deshalb
 von einem Agenten-CLI ausgeführt, das Sie ohnehin betreiben. Das Vollsystem, das diese Rezepte
-einmal konsumieren wird, entsteht in einem eigenen Repository: **open-ocean**. Die Trennung ist
+einmal konsumieren wird, entsteht in einem eigenen Repository: dem [**201miles-adaptive-installer**](https://github.com/open201miles/201miles-adaptive-installer). Die Trennung ist
 Absicht — die Rezepte sind Monate vor dem System fertig, und ein Repository, das Rezepte unter dem
 Namen des Systems ausliefert, verspräche etwas, das es noch nicht gibt.
 
@@ -85,12 +85,12 @@ Gedächtnis kurz und lang, Zugang zu einem Agenten, Auswahlwissen, Wissensbescha
 | `ellmos-finance-assist-bundle` | domain | uas | 3 |
 | `ellmos-knowledge-search-choice-bundle` | choice | — | 1 |
 
-**Host — wo die Ringe laufen.** Der lokale Host eines OCEAN-Systems in der BACH-Ausgabe. Eine Komposition
+**Host — wo die Ringe laufen.** Der lokale Host eines mile201-Systems in der Legacy-Ausgabe mile200 (früher BACH). Eine Komposition
 verbindet ihre Fähigkeits-Bundles mit genau einem Host.
 
 | Bundle | Klasse | Säule | Komponenten | Was es trägt |
 |---|---|---|---|---|
-| `ocean-local-bach-host` | platform | control | 3 | die BACH-Laufzeit und die gemeinsame Bedienoberfläche, die sie ausliefert |
+| `ocean-local-bach-host` | platform | control | 3 | die mile200-Laufzeit (früher BACH) und die gemeinsame Bedienoberfläche, die sie ausliefert |
 
 Zusammen 67 Komponenten-Belegungen. `manifests/bundles.catalog.v1.json` ist das Register.
 
@@ -113,7 +113,7 @@ wertvoll macht — solche warten lieber, statt beschnitten zu erscheinen.
 
 ## Kompositions-Lebenszyklus und Laufzeit-Ausführung
 
-Ein Bundle-Manifest wird von einer Agenten-Laufzeit (wie `open-ocean` oder einem Agenten-CLI) über einen deterministischen, vierstufigen Kompositionsprozess ausgeführt:
+Ein Bundle-Manifest wird von einer Agenten-Laufzeit (wie dem `201miles-adaptive-installer` oder einem Agenten-CLI) über einen deterministischen, vierstufigen Kompositionsprozess ausgeführt:
 
 ```mermaid
 sequenceDiagram
@@ -122,7 +122,7 @@ sequenceDiagram
     participant Katalog as Manifest-Katalog
     participant Manifest as Bundle-Manifest
     participant Graph as Faehigkeiten-Resolver
-    participant Laufzeit as Agenten-Laufzeit (open-ocean)
+    participant Laufzeit as Agenten-Laufzeit (Adaptive Installer)
 
     Entwickler ->> Katalog: Bundle anfordern (z. B. ellmos-working-memory-bundle)
     Katalog -->> Entwickler: Manifest-Referenz und Schema (v1) bereitstellen
@@ -140,7 +140,7 @@ sequenceDiagram
 1. **Auffinden & Verifikation**: Der Aufrufer fragt `manifests/bundles.catalog.v1.json` an, liest das Ziel-Bundle-Manifest ein und verifiziert dessen kryptographischen `content_hash` gegen die deklarierten Schema-Vorgaben (`ellmos.bundle.v1`).
 2. **Fähigkeiten-Graph-Konstruktion**: Der Resolver erfasst alle Komponenteneinträge (`modules`, `skills`, `access surfaces`, `software apps`) und erstellt einen gerichteten azyklischen Graphen aus `provides`- und `consumes`-Abhängigkeiten.
 3. **Auswahl- & Constraint-Auflösung**: Bei vorhandenen `choice_groups` bestimmt der Resolver die am besten passende konkrete Komponente anhand der Umgebungsbedingungen und Host-Berechtigungen.
-4. **Laufzeit-Aktivierung**: Der Aufrufer oder die konsumierende Laufzeit (`open-ocean`) instanziiert die aufgelösten Komponenten in topologischer Reihenfolge und bindet Schnittstellen sowie Zugangsflächen an.
+4. **Laufzeit-Aktivierung**: Der Aufrufer oder die konsumierende Laufzeit (`201miles-adaptive-installer`) instanziiert die aufgelösten Komponenten in topologischer Reihenfolge und bindet Schnittstellen sowie Zugangsflächen an.
 
 ## Status: die Ampel
 
@@ -269,7 +269,7 @@ gruppiert, mit allen Bannern darin.
 <p>
   <a href="docs/bundles/ellmos-agents-bundle.md"><img src="assets/banners/ellmos-agents-bundle.svg" width="404" alt="Agents Bundle — Klarwasser"></a>
   <a href="docs/bundles/ellmos-coordination-choice-bundle.md"><img src="assets/banners/ellmos-coordination-choice-bundle.svg" width="404" alt="Coordination Choice Bundle — Klarwasser"></a>
-  <a href="docs/bundles/ocean-local-bach-host.md"><img src="assets/banners/ocean-local-bach-host.svg" width="404" alt="OCEAN Local BACH Host — Klarwasser"></a>
+  <a href="docs/bundles/ocean-local-bach-host.md"><img src="assets/banners/ocean-local-bach-host.svg" width="404" alt="mile201 Local Host (mile200) — Klarwasser"></a>
 </p>
 
 **Hafen — `uas`**

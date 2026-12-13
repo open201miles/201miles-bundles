@@ -14,7 +14,7 @@ decision meet the three release conditions in `README.md`.
 
 ## Summary
 
-`bundles` is the recipe layer of the ellmos ecosystem: bundle manifests, a
+`bundles` is the recipe layer of the open201miles ecosystem (mile201): bundle manifests, a
 catalogue excerpt, and the export tool that projects them out of a private
 composition repository. A bundle manifest is a recipe — the ingredient list
 (components, all public on their own) plus the seed (which parts belong
@@ -27,11 +27,11 @@ Markdown, SVG, PNG and Python files do not make that field-level guarantee.
 
 ## Audience
 
-- Readers of the ellmos ecosystem who want to see how its components compose
+- Readers of the open201miles ecosystem who want to see how its components compose
   into working units, not just that the components exist.
 - Anyone deciding whether a given set of skills, agent roles and access
   surfaces adds up to something coherent before deploying it.
-- Maintainers of the sibling repository `open-ocean` (the runtime that will
+- Maintainers of the sibling repository `201miles-adaptive-installer` (the runtime that will
   eventually consume these recipes) and of the source composition repository.
 
 ## Important Files
@@ -54,18 +54,18 @@ Markdown, SVG, PNG and Python files do not make that field-level guarantee.
 ## Search Phrases
 
 ```text
-ellmos bundle manifest recipe seed ingredient list
+open201miles mile201 bundle manifest recipe seed ingredient list
 bundle catalogue composition knowledge choice groups
-ellmos-ai bundles recipe layer open-ocean
+open201miles bundles recipe layer adaptive installer
 reproducible export projection content_hash verification
-which components form a working ellmos deployment
+which components form a working mile201 deployment
 ```
 
 ## Boundaries
 
 `bundles` is not a runtime and starts nothing on its own — a recipe is
 executed by an agent CLI the reader already runs, not by this repository.
-The full consuming system is `open-ocean`, a separate repository, kept apart
+The full consuming system is the `201miles-adaptive-installer`, a separate repository, kept apart
 so that a recipe available today never implies a system that is not built
 yet. Bundles whose components are not all public are deliberately absent
 rather than shipped with their alternatives trimmed away. This index
