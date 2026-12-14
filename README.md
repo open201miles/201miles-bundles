@@ -11,7 +11,7 @@ knowledge.
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Tests: pytest](https://img.shields.io/badge/tests-pytest-blue.svg)](tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Bundles: 14](https://img.shields.io/badge/bundles-14%20manifests-informational.svg)](manifests/bundles.catalog.v1.json)
+[![Bundles: 15](https://img.shields.io/badge/bundles-15%20manifests-informational.svg)](manifests/bundles.catalog.v1.json)
 [![Schema: v1](https://img.shields.io/badge/schema-ellmos.bundle.v1-blueviolet.svg)](contracts/bundle-family-contract.v1.json)
 [![Status: Public Release](https://img.shields.io/badge/status-public%20release-success.svg)](README.md#read-this-first-what-a-bundle-is-and-what-it-is-not)
 [![llms.txt](https://img.shields.io/badge/llms.txt-ready-blue.svg)](llms.txt)
@@ -56,7 +56,7 @@ afterthought.
 
 ## What is in here today
 
-14 bundles: two rings and one host. Every component of every one of them is publicly available today,
+15 bundles: two rings, one local host (formerly BACH) and the `marker` composition. Every component of every one of them is publicly available today,
 optional components included — that is the admission criterion.
 
 **Ring 1 — the functional core.** The smallest set that adds up to a working system: memory both
@@ -95,6 +95,23 @@ combines its capability bundles with exactly one host.
 **What is deliberately absent:** bundles whose components are not all public yet. A recipe with
 its alternatives trimmed away to make it publishable loses the very seed that made it worth
 having, so those wait rather than ship diminished.
+
+## Run the `marker` composition from public sources
+
+The `marker` bundle binds the `mile201` runtime host and its modules to exact public commits (`marker/provider-pins.v1.json`; the overlay in `marker/` is generated from it by `tools/bind_marker.py`). The Python side is locked as well, so a fresh machine needs public sources only:
+
+- `marker/python-lock.txt` is a hash-locked requirements file, generated with `uv` from `marker/python-lock.in`. It pins the runtime dependencies of `mile201` and the 13 marker modules (FastAPI, Uvicorn, Pydantic, httpx, cryptography and what they need) and the build backends the modules build with (`setuptools`, `wheel`): 24 packages, every published file hash of each version. The same file serves Windows, macOS and Linux. It is made for Python 3.12; its first line says so, and the installer refuses another minor version.
+- The installer binds the file by its SHA-256. After `up --apply` has placed the modules, create the workspace environment:
+
+```bash
+python -c "import hashlib; print(hashlib.sha256(open('marker/python-lock.txt','rb').read()).hexdigest())"
+# 54d9ababd81f405df62db3afd1d2e5fbdda99b4b3efe9cf27c55ab55c442ab79
+python ocean.py env --workspace <workspace> --lock marker/python-lock.txt --lock-sha256 <sha256> --apply
+```
+
+`env --apply` installs the locked packages with `--require-hashes --only-binary=:all:` (the one step that downloads wheels) and builds the 13 modules from their placed sources against the locked backends, without dependencies or an index. The file needs LF line endings; `.gitattributes` keeps them in a Windows checkout, and a different hash is refused.
+
+To move a pin or a dependency: edit `marker/python-lock.in` or the pins, regenerate with `uv pip compile --generate-hashes --python-version 3.12 --no-header --no-annotate marker/python-lock.in` (the output is the same for `--python-platform x86_64-pc-windows-msvc`, `aarch64-apple-darwin` and `x86_64-unknown-linux-gnu`), keep the three comment lines at the top of the lock, and update the SHA-256 here and in `README_de.md`. `tests/test_python_lock.py` fails until both agree.
 
 ## How to read a manifest
 
@@ -147,7 +164,7 @@ and checked.
 
 | | |
 |---|---|
-| Bundles green-capable | **14** |
+| Bundles green-capable | **15** |
 | Blocked by components that are not public | 17 further bundles |
 | Largest single lever | largely resolved on 2026-08-08 — three of the four repositories are public; `ellmos-core` alone still blocks three bundles |
 
@@ -215,14 +232,14 @@ source is needed:
 python -I -S tools/validate_projection.py
 ```
 
-This read-only gate parses all 19 public JSON documents and verifies the 18 declared
+This read-only gate parses all 20 public JSON documents and verifies the 19 declared
 canonical SHA-256 hashes: UTF-8 JSON, sorted keys, compact separators, and only the
 document's own `content_hash` removed. Nested hashes remain reference pins. It checks
-the 14 catalog entries against manifest paths, IDs and hashes, public contract and
-choice-bundle pins, and the receipt's 17 unique public targets. Target paths must stay
+the 15 catalog entries against manifest paths, IDs and hashes, public contract and
+choice-bundle pins, and the receipt's 18 unique public targets. Target paths must stay
 inside the checkout, including resolved symbolic links.
 
-It also checks all 14 SVG banners and embedded previews against the frozen renderer,
+It also checks all 15 SVG banners and embedded previews against the frozen renderer,
 with the two catalog-backed pillar/chip exceptions described in
 [`assets/design/README.md`](assets/design/README.md). Missing pillar evidence fails;
 the gate never assigns a new pillar or changes an asset. Errors name the relative
@@ -234,12 +251,12 @@ The receipt's `source_sha256` fields hash private original bytes, not exported b
 The gate checks their format and the public targets, without resolving `source_path`
 or the private export contract. It proves public internal consistency and banner
 reproducibility; source authenticity, redaction completeness and private composition
-semantics remain with the source checks. The fixed 19/14/17 inventory covers this
+semantics remain with the source checks. The fixed 20/15/18 inventory covers this
 released projection and grants no authority to publish further recipes.
 
 ## Banners and pages
 
-**Status: the series is complete.** All 14 bundles have a banner, a page in German and a
+**Status: the series is complete.** All 14 series bundles have a banner, a page in German and a
 self-contained local preview. The design was ratified on the pilot
 (`ellmos-daily-life-bundle`) and is frozen since: palettes, template and generator do not move
 any more, the series only adds scenes and polishes over the catalogue.

@@ -10,7 +10,7 @@ Die Rezept-Schicht des open201miles-Ökosystems (mile201): Bundle-Manifeste, Kat
 [![Code-Stil: ruff](https://img.shields.io/badge/Code--Stil-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Tests: pytest](https://img.shields.io/badge/Tests-pytest-blue.svg)](tests)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green.svg)](LICENSE)
-[![Bundles: 14](https://img.shields.io/badge/Bundles-14%20Manifeste-informational.svg)](manifests/bundles.catalog.v1.json)
+[![Bundles: 15](https://img.shields.io/badge/Bundles-15%20Manifeste-informational.svg)](manifests/bundles.catalog.v1.json)
 [![Schema: v1](https://img.shields.io/badge/Schema-ellmos.bundle.v1-blueviolet.svg)](contracts/bundle-family-contract.v1.json)
 [![Status: Öffentliche Freigabe](https://img.shields.io/badge/Status-%C3%96ffentliche%20Freigabe-success.svg)](README_de.md#zuerst-lesen-was-ein-bundle-ist-und-was-nicht)
 [![llms.txt](https://img.shields.io/badge/llms.txt-bereit-blue.svg)](llms.txt)
@@ -58,7 +58,7 @@ dieser Veröffentlichung und kein Beiwerk.
 
 ## Was heute darin liegt
 
-14 Bundles: zwei Ringe und ein Host. Von jedem einzelnen ist jede Komponente heute öffentlich verfügbar,
+15 Bundles: zwei Ringe, ein lokaler Host (früher BACH) und die Komposition `marker`. Von jedem einzelnen ist jede Komponente heute öffentlich verfügbar,
 auch die optionalen — das ist das Aufnahmekriterium.
 
 **Ring 1 — der Funktionskern.** Das Minimum, das zusammen ein arbeitsfähiges System ergibt:
@@ -97,6 +97,23 @@ Zusammen 67 Komponenten-Belegungen. `manifests/bundles.catalog.v1.json` ist das 
 **Was bewusst fehlt:** Bundles, deren Komponenten noch nicht alle öffentlich sind. Ein Rezept, dem
 man die Alternativen wegkürzt, damit es publizierbar wird, verliert genau den Seed, der es
 wertvoll macht — solche warten lieber, statt beschnitten zu erscheinen.
+
+## Die Komposition `marker` aus öffentlichen Quellen starten
+
+Das Bundle `marker` bindet den Laufzeit-Host `mile201` und seine Module an exakte öffentliche Commits (`marker/provider-pins.v1.json`; die Überlagerung in `marker/` erzeugt `tools/bind_marker.py` daraus). Auch die Python-Seite ist gesperrt, eine frische Maschine braucht also nur öffentliche Quellen:
+
+- `marker/python-lock.txt` ist eine Requirements-Datei mit Hashes, mit `uv` aus `marker/python-lock.in` erzeugt. Sie legt die Laufzeitabhängigkeiten von `mile201` und den 13 marker-Modulen fest (FastAPI, Uvicorn, Pydantic, httpx, cryptography und deren Abhängigkeiten) sowie die Build-Backends, mit denen die Module gebaut werden (`setuptools`, `wheel`): 24 Pakete, je Version alle veröffentlichten Dateihashes. Dieselbe Datei gilt für Windows, macOS und Linux. Sie ist für Python 3.12 gemacht; die erste Zeile sagt es, und der Installer weist eine andere Nebenversion ab.
+- Der Installer bindet die Datei über ihren SHA-256. Nachdem `up --apply` die Module platziert hat, legst du die Workspace-Umgebung an:
+
+```bash
+python -c "import hashlib; print(hashlib.sha256(open('marker/python-lock.txt','rb').read()).hexdigest())"
+# 54d9ababd81f405df62db3afd1d2e5fbdda99b4b3efe9cf27c55ab55c442ab79
+python ocean.py env --workspace <workspace> --lock marker/python-lock.txt --lock-sha256 <sha256> --apply
+```
+
+`env --apply` installiert die gesperrten Pakete mit `--require-hashes --only-binary=:all:` (der einzige Schritt, der Wheels herunterlädt) und baut die 13 Module aus ihren platzierten Quellen gegen die gesperrten Backends, ohne Abhängigkeiten und ohne Index. Die Datei braucht LF-Zeilenenden; `.gitattributes` erhält sie im Windows-Checkout, ein abweichender Hash wird abgewiesen.
+
+Einen Pin oder eine Abhängigkeit ändern: `marker/python-lock.in` oder die Pins anpassen, mit `uv pip compile --generate-hashes --python-version 3.12 --no-header --no-annotate marker/python-lock.in` neu erzeugen (die Ausgabe ist für `--python-platform x86_64-pc-windows-msvc`, `aarch64-apple-darwin` und `x86_64-unknown-linux-gnu` gleich), die drei Kommentarzeilen am Anfang der Lock-Datei beibehalten und den SHA-256 hier und in `README.md` nachziehen. `tests/test_python_lock.py` schlägt fehl, bis beide übereinstimmen.
 
 ## Wie man ein Manifest liest
 
@@ -149,7 +166,7 @@ Der Rollout ist inkrementell, kein Big Bang. Ein Bundle geht grün, wenn jede se
 
 | | |
 |---|---|
-| Bundles grün-fähig | **14** |
+| Bundles grün-fähig | **15** |
 | Blockiert durch nicht-öffentliche Komponenten | 17 weitere Bundles |
 | Größter Einzelhebel | am 2026-08-08 weitgehend aufgelöst — drei der vier Repositories sind öffentlich; allein `ellmos-core` blockiert noch drei Bundles |
 
@@ -219,15 +236,15 @@ Quelle sind nicht erforderlich:
 python -I -S tools/validate_projection.py
 ```
 
-Dieses rein lesende Gate parst alle 19 öffentlichen JSON-Dokumente und prüft die 18
+Dieses rein lesende Gate parst alle 20 öffentlichen JSON-Dokumente und prüft die 19
 deklarierten kanonischen SHA-256-Hashes: UTF-8-JSON, sortierte Schlüssel, kompakte
 Trennzeichen und nur das eigene `content_hash` des Dokuments entfernt. Verschachtelte
-Hashes bleiben Referenz-Pins. Es prüft die 14 Katalogeinträge gegen Manifestpfade, IDs
-und Hashes, öffentliche Contract- und Choice-Bundle-Pins sowie die 17 eindeutigen
+Hashes bleiben Referenz-Pins. Es prüft die 15 Katalogeinträge gegen Manifestpfade, IDs
+und Hashes, öffentliche Contract- und Choice-Bundle-Pins sowie die 18 eindeutigen
 öffentlichen Receipt-Ziele. Zielpfade müssen im Checkout bleiben, auch nach Auflösung
 symbolischer Links.
 
-Außerdem prüft es alle 14 SVG-Banner und eingebetteten Vorschauen gegen den
+Außerdem prüft es alle 15 SVG-Banner und eingebetteten Vorschauen gegen den
 eingefrorenen Generator, mit den zwei katalogbelegten Säulen-/Chip-Ausnahmen aus
 [`assets/design/README.md`](assets/design/README.md). Fehlende Säulenbelege führen zum
 Fehler; das Gate weist keine neue Säule zu und ändert kein Asset. Fehler nennen die
@@ -241,12 +258,12 @@ Das Gate prüft ihr Format und die öffentlichen Ziele, ohne `source_path` oder 
 privaten Exportvertrag aufzulösen. Es belegt öffentliche interne Konsistenz und
 reproduzierbare Banner; Quellauthentizität, vollständige Bereinigung und private
 Kompositionssemantik bleiben den Quellprüfungen vorbehalten. Der feste Bestand von
-19/14/17 erfasst diese freigegebene Projektion und erlaubt keine Veröffentlichung
+20/15/18 erfasst diese freigegebene Projektion und erlaubt keine Veröffentlichung
 weiterer Rezepte.
 
 ## Banner & Seiten
 
-**Status: Die Serie steht.** Alle 14 Bundles haben einen Banner, eine deutsche Seite und eine
+**Status: Die Serie steht.** Alle 14 Serien-Bundles haben einen Banner, eine deutsche Seite und eine
 in sich geschlossene lokale Vorschau. Das Design wurde am Piloten
 (`ellmos-daily-life-bundle`) abgenommen und ist seitdem eingefroren: Paletten, Template und
 Generator bewegen sich nicht mehr, die Serie ergänzt nur noch Szenen und schleift über den
