@@ -11,7 +11,7 @@
       "component_type": "module",
       "catalog_id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "c2c707334130dd598f9dd72b52c94a0bc1c26b27",
+      "commit": "f07afdc689b54a5cc82c99226a52e7052d818f81",
       "placement_id": "mile201",
       "required_provides": [
         "runtime.host"
@@ -151,5 +151,5 @@
       "provider_manifest": "ellmos-module.v2.json"
     }
   },
-  "content_hash": "ee26bfe0a004619ba74a9ea68ee3d3e411b815b27a276b63762d540d5e718046"
+  "content_hash": "f02afd25034ae268f0a6a5b568874577eec5f5c257176d13f14e249604fcfd2e"
 }

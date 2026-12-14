@@ -17,7 +17,7 @@
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "c2c707334130dd598f9dd72b52c94a0bc1c26b27",
+      "commit": "f07afdc689b54a5cc82c99226a52e7052d818f81",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "4434ffcff694a76b6456f59538ae04ffd692c0a725f189706e5fbfcc988b5e5a",
       "provider_declared_source": {
@@ -185,7 +185,7 @@
   ],
   "inputs_sha256": {
     "system.v1.json": "eda75630bb962eedc819e2859daa8526532bb31ed9a21ad429bc86aef011b6e7",
-    "modules.catalog.json": "d7be0ca59a198cc4182ca2e366b0bc16c19504c73426b643aa7a42af6f6e473e",
-    "component-bindings.json": "b0ced9cefa3d83f87f8235dda9e2fb48b12b382edc2901abae1bd69cd31b16f4"
+    "modules.catalog.json": "ac2213b025294e9b67d649c0c9c624e423373b7479dd4962868575caa009b3a2",
+    "component-bindings.json": "15c4ef59a7650ae3825920f594ce2d7dc54b8bf5d70618b7df90825599d9cd7c"
   }
 }

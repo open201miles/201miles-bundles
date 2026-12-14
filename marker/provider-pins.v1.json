@@ -20,7 +20,7 @@
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "c2c707334130dd598f9dd72b52c94a0bc1c26b27",
+      "commit": "f07afdc689b54a5cc82c99226a52e7052d818f81",
       "scope": "public-commit",
       "required_capability": "runtime.host",
       "manifest_path": "ellmos-module.v2.json",

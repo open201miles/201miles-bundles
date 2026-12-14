@@ -54,7 +54,7 @@
         "repository": "https://github.com/open201miles/mile201"
       },
       "adapters": [],
-      "commit_sha": "c2c707334130dd598f9dd72b52c94a0bc1c26b27"
+      "commit_sha": "f07afdc689b54a5cc82c99226a52e7052d818f81"
     },
     {
       "schema": "ellmos.module.v2",
