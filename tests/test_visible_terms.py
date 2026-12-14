@@ -16,6 +16,7 @@ ALLOWED = (
     r"ellmos\.bundle\.v1",  # wire schema pinned by contracts and content hashes
     r"ellmos-core",  # name of a not yet migrated repository
     r"\((?:formerly|früher) BACH\)",  # bridge for readers who know the old name
+    r"ocean\.py",  # file name of the installer CLI; it is renamed in the installer repository, not here
 )
 
 

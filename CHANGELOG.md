@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `marker/python-lock.txt` (input `marker/python-lock.in`): a hash-locked Python requirements file for the installer's `env` step, so a fresh machine builds the marker environment from public sources only. 24 packages (runtime dependencies of `mile201` and the 13 marker modules, plus the `setuptools` and `wheel` build backends), all published file hashes per version, one file for Windows, macOS and Linux, Python 3.12. The READMEs document the `env` call and the SHA-256; `tests/test_python_lock.py` guards format and hash.
 - Composition bundle `marker` (platform, pillar control, draft): the `mile201` runtime host, the shared operator GUI and the Ring-1 core modules, bound to exact public source commits in `marker/` (module catalog, component bindings, source provenance). Its provenance status is `public-source-pins-native-run-pending`: the sources are public and pinned, a native run with exactly these pins has not been done yet.
 - `.gitattributes` (`* -text`): no line-ending conversion, so byte-exact pins on text files (for example `marker/skills-crosswalk.json`) also match in a Windows checkout with `core.autocrlf=true`.
 - `tools/bind_marker.py` with the pin file `marker/provider-pins.v1.json`: the marker overlay is generated from one versioned input (`--check` compares offline, `--fetch` refreshes manifests and hashes from GitHub). Standard library only.
@@ -15,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Offline standard-library public projection gate for JSON, canonical hashes, catalog and contract pins, receipt targets, banners and embedded previews, with drift fixtures and bilingual usage documentation.
 
 ### Changed
+- The `mile201` pin of the `marker` bundle moves from `c2c7073` to `f07afdc` (mile201#6, module probe `serve --profile marker`). The provider manifest is unchanged; the overlay was regenerated with `tools/bind_marker.py`. No other pin moved.
 - Re-exported every bundle from the current composition source. Components gained roles, functions and `provides` entries. The finance bundle gained two public account modules, and the media bundle gained a storyboard module and skill plus MediaBrain. One private finance module stays out of the projection under new strip rule S10. Page hashes and component counts follow.
 - Bundle IDs are checked as lowercase slugs of one or more words (single-word IDs such as `marker` are valid). The fixed projection inventory is now 20/15/18.
 - `tools/export_from_source.py` honours an optional `match_pattern` on the host-name rule (S5). Host-shaped names that reach the export through file names of host-scoped source records are redacted too.
