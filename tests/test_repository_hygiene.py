@@ -188,8 +188,8 @@ def test_mermaid_diagram_and_badge_parity() -> None:
     # Sequence diagrams present
     assert "sequenceDiagram" in readme_en
     assert "sequenceDiagram" in readme_de
-    assert "open-ocean" in readme_en
-    assert "open-ocean" in readme_de
+    assert "201miles-adaptive-installer" in readme_en
+    assert "201miles-adaptive-installer" in readme_de
 
     # Ruff and Pytest badges present
     assert "badge/code%20style-ruff-000000.svg" in readme_en
