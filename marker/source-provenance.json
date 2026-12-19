@@ -1,5 +1,5 @@
 {
-  "status": "public-source-pins-native-run-pending",
+  "status": "public-source-pins-native-run-verified",
   "github_publication_pending": true,
   "skills_registry": {
     "uri": "repo://open201miles/skills@dccfdd8a8f82979ee730ac968438f4f2b1bd1209/registry/components.json",
@@ -17,7 +17,7 @@
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "f07afdc689b54a5cc82c99226a52e7052d818f81",
+      "commit": "c7895eee91973002fee373a36be600f7f485795c",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "4434ffcff694a76b6456f59538ae04ffd692c0a725f189706e5fbfcc988b5e5a",
       "provider_declared_source": {
@@ -185,7 +185,7 @@
   ],
   "inputs_sha256": {
     "system.v1.json": "eda75630bb962eedc819e2859daa8526532bb31ed9a21ad429bc86aef011b6e7",
-    "modules.catalog.json": "ac2213b025294e9b67d649c0c9c624e423373b7479dd4962868575caa009b3a2",
-    "component-bindings.json": "15c4ef59a7650ae3825920f594ce2d7dc54b8bf5d70618b7df90825599d9cd7c"
+    "modules.catalog.json": "bc7b908215a839248953ed907528e5fd011b8400a96b6412cdbbfe6dbf5eb25e",
+    "component-bindings.json": "698e78cffc5f261f95c1e0f28d02b3e86d84f790720c3310dbd1d32ad0d4808b"
   }
 }

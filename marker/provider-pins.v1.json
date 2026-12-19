@@ -2,7 +2,7 @@
   "schema": "ellmos.marker-provider-pins.v1",
   "id": "marker-provider-pins",
   "description": "Exact public source pins of the marker composition. Input of tools/bind_marker.py; marker/*.json is generated from it.",
-  "status": "public-source-pins-native-run-pending",
+  "status": "public-source-pins-native-run-verified",
   "github_publication_pending": true,
   "skills_registry": {
     "uri": "repo://open201miles/skills@dccfdd8a8f82979ee730ac968438f4f2b1bd1209/registry/components.json",
@@ -20,7 +20,7 @@
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "f07afdc689b54a5cc82c99226a52e7052d818f81",
+      "commit": "c7895eee91973002fee373a36be600f7f485795c",
       "scope": "public-commit",
       "required_capability": "runtime.host",
       "manifest_path": "ellmos-module.v2.json",
