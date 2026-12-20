@@ -11,7 +11,7 @@
       "component_type": "module",
       "catalog_id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "03b89acb758db463f2c65a9019649f113c9005c5",
+      "commit": "b50af0aabc1ce8e127b9f07f8ffdbe361656b47b",
       "placement_id": "mile201",
       "required_provides": [
         "runtime.host"
@@ -66,7 +66,7 @@
       "component_type": "module",
       "catalog_id": "USMC",
       "repository": "https://github.com/open201miles/usmc",
-      "commit": "0c949787b2c5181375aa74a3f7504ae0cc819643",
+      "commit": "1eafc88d2fd52e5fd6be0de7cc1afaa9ababf4e4",
       "placement_id": "USMC",
       "required_provides": [
         "memory.curated"
@@ -162,5 +162,5 @@
       "provider_manifest": "ellmos-module.v2.json"
     }
   },
-  "content_hash": "eec631da3a58d4b81fcae1d4c49daf788c0752d188be691c69dcc8e568361a2d"
+  "content_hash": "df0b29b9fb7b1b3541b4a7d130c4a184cb2e66fcdbfa4ed3483cef4f6e5162d8"
 }

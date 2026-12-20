@@ -20,7 +20,7 @@
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "03b89acb758db463f2c65a9019649f113c9005c5",
+      "commit": "b50af0aabc1ce8e127b9f07f8ffdbe361656b47b",
       "scope": "public-commit",
       "required_capability": "runtime.host",
       "manifest_path": "ellmos-module.v2.json",
@@ -450,7 +450,7 @@
     {
       "id": "USMC",
       "repository": "https://github.com/open201miles/usmc",
-      "commit": "0c949787b2c5181375aa74a3f7504ae0cc819643",
+      "commit": "1eafc88d2fd52e5fd6be0de7cc1afaa9ababf4e4",
       "scope": "public-commit",
       "required_capability": null,
       "manifest_path": "ellmos-module.v2.json",

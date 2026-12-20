@@ -54,7 +54,7 @@
         "repository": "https://github.com/open201miles/mile201"
       },
       "adapters": [],
-      "commit_sha": "03b89acb758db463f2c65a9019649f113c9005c5"
+      "commit_sha": "b50af0aabc1ce8e127b9f07f8ffdbe361656b47b"
     },
     {
       "schema": "ellmos.module.v2",
@@ -427,7 +427,7 @@
         "repository": "https://github.com/open201miles/usmc"
       },
       "adapters": [],
-      "commit_sha": "0c949787b2c5181375aa74a3f7504ae0cc819643"
+      "commit_sha": "1eafc88d2fd52e5fd6be0de7cc1afaa9ababf4e4"
     },
     {
       "schema": "ellmos.module.v2",
