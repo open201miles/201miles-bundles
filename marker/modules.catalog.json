@@ -54,12 +54,12 @@
         "repository": "https://github.com/open201miles/mile201"
       },
       "adapters": [],
-      "commit_sha": "b50af0aabc1ce8e127b9f07f8ffdbe361656b47b"
+      "commit_sha": "e350df158fd4b68021c1dab5ecfb07d473c0f1d6"
     },
     {
       "schema": "ellmos.module.v2",
       "id": "ellmos-system-gui",
-      "version": "0.2.44",
+      "version": "0.2.45",
       "display_name": "ELLMOS System GUI",
       "category": "runtime",
       "kind": "ui",
@@ -95,7 +95,7 @@
         "path": ".",
         "repository": "https://github.com/open201miles/201miles-universal-gui"
       },
-      "commit_sha": "8b2c623aeefad84a45f3a1fb953a81524b8e61e0"
+      "commit_sha": "bf29149bf161addf3c7ee4bd0d3b1199e9ece26c"
     },
     {
       "schema": "ellmos.module.v2",
