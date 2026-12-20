@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Offline standard-library public projection gate for JSON, canonical hashes, catalog and contract pins, receipt targets, banners and embedded previews, with drift fixtures and bilingual usage documentation.
 
 ### Changed
+- The `marker` bundle offers `llm-note` 1.0.5 as an optional module, so a fresh installation gets the notes page. The Python lock gains its build backend `hatchling` (five packages, no other version moved).
+- The `mile201` pin of the `marker` bundle moves from `c7895ee` to `03b89ac` (notes, stored schedules, module roles, agent profiles), the `task-master` pin from `f9ab4ee` to `6ed375c`. The newer `task-master` manifest is marked public, which the host requires before it offers the module's roles.
 - The `mile201` pin of the `marker` bundle moves from `f07afdc` to `c7895ee` (mile201#7 chat history, mile201#8 device sign-in page). The provider manifest is unchanged; the overlay was regenerated with `tools/bind_marker.py`. No other pin moved.
 - The `mile201` pin of the `marker` bundle moves from `c2c7073` to `f07afdc` (mile201#6, module probe `serve --profile marker`). The provider manifest is unchanged; the overlay was regenerated with `tools/bind_marker.py`. No other pin moved.
 - Re-exported every bundle from the current composition source. Components gained roles, functions and `provides` entries. The finance bundle gained two public account modules, and the media bundle gained a storyboard module and skill plus MediaBrain. One private finance module stays out of the projection under new strip rule S10. Page hashes and component counts follow.

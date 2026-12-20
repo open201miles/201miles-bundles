@@ -17,7 +17,7 @@
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "c7895eee91973002fee373a36be600f7f485795c",
+      "commit": "03b89acb758db463f2c65a9019649f113c9005c5",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "4434ffcff694a76b6456f59538ae04ffd692c0a725f189706e5fbfcc988b5e5a",
       "provider_declared_source": {
@@ -77,9 +77,9 @@
     {
       "id": "task-master",
       "repository": "https://github.com/open201miles/task-master",
-      "commit": "f9ab4ee18ae46c11e4b6a1404b53309342b0731f",
+      "commit": "6ed375c20d79a714f09a092ab327da322eb46b03",
       "source_availability": "public-commit",
-      "provider_manifest_sha256": "4c9e2f900e0d213812c5c01d501d4103394e233bf728b4ade3981347381562b9",
+      "provider_manifest_sha256": "c5c7970f920d70921373c5b06a90f90b88be7bcd653f97352a000d006f9364e4",
       "provider_declared_source": {
         "type": "git-repository",
         "path": ".",
@@ -181,11 +181,23 @@
         "path": ".",
         "repository": "https://github.com/open201miles/201miles-talk"
       }
+    },
+    {
+      "id": "llm-note",
+      "repository": "https://github.com/13upto200/llm-note",
+      "commit": "641654d378c58c8c492b1da982f4de1901f5159e",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "1b46a4ea7b7248e74787847d520d2ed830b5d6b2eb69747bf435d55d233d5d42",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/doc-bricks/llm-note.git"
+      }
     }
   ],
   "inputs_sha256": {
-    "system.v1.json": "eda75630bb962eedc819e2859daa8526532bb31ed9a21ad429bc86aef011b6e7",
-    "modules.catalog.json": "bc7b908215a839248953ed907528e5fd011b8400a96b6412cdbbfe6dbf5eb25e",
-    "component-bindings.json": "698e78cffc5f261f95c1e0f28d02b3e86d84f790720c3310dbd1d32ad0d4808b"
+    "system.v1.json": "0ddec21cb6626049c201e0727da35511ea19c55f72c173e8fec6f1bf2b2d6776",
+    "modules.catalog.json": "f2a23ca5f85f96b7555b24fce7a73c227cd9ab39db590a429caea57589b4faa0",
+    "component-bindings.json": "c25acac47af6c169610947093257cc7b7ce54cdbdef60ad74744705a9c274aef"
   }
 }

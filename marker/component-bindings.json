@@ -11,7 +11,7 @@
       "component_type": "module",
       "catalog_id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "c7895eee91973002fee373a36be600f7f485795c",
+      "commit": "03b89acb758db463f2c65a9019649f113c9005c5",
       "placement_id": "mile201",
       "required_provides": [
         "runtime.host"
@@ -55,7 +55,7 @@
       "component_type": "module",
       "catalog_id": "task-master",
       "repository": "https://github.com/open201miles/task-master",
-      "commit": "f9ab4ee18ae46c11e4b6a1404b53309342b0731f",
+      "commit": "6ed375c20d79a714f09a092ab327da322eb46b03",
       "placement_id": "task-master",
       "required_provides": [
         "tasks.default"
@@ -149,7 +149,18 @@
         "voice.companion-loop"
       ],
       "provider_manifest": "ellmos-module.v2.json"
+    },
+    "module:llm-note": {
+      "component_type": "module",
+      "catalog_id": "llm-note",
+      "repository": "https://github.com/13upto200/llm-note",
+      "commit": "641654d378c58c8c492b1da982f4de1901f5159e",
+      "placement_id": "llm-note",
+      "required_provides": [
+        "notes.local"
+      ],
+      "provider_manifest": "ellmos-module.v2.json"
     }
   },
-  "content_hash": "c827e67b722be560dfc906bce6290f7cf3c12bad2963b19a81e219cda17b9d95"
+  "content_hash": "eec631da3a58d4b81fcae1d4c49daf788c0752d188be691c69dcc8e568361a2d"
 }

@@ -182,6 +182,17 @@
       "requirement": "optional",
       "provides": [],
       "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:llm-note",
+        "version": "1.0.5"
+      },
+      "role": "notes-and-logbook",
+      "requirement": "optional",
+      "provides": [],
+      "consumes": []
     }
   ],
   "composition_notes": {
@@ -196,5 +207,5 @@
       "overrides": {}
     }
   },
-  "content_hash": "293936e94ae1cd9c509dae5ad90df1e09a57cdd35d7bda1931a32c1762e61655"
+  "content_hash": "86e9b5945dc844594ce0c1f9b682b73ed4cbc2cd08bf65389f739d8b6435b8c2"
 }
