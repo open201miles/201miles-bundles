@@ -99,7 +99,7 @@
       "type": "module",
       "ref": {
         "ref": "module:USMC",
-        "version": "0c949787b2c5181375aa74a3f7504ae0cc819643"
+        "version": "1eafc88d2fd52e5fd6be0de7cc1afaa9ababf4e4"
       },
       "role": "curated-memory",
       "requirement": "required",
@@ -182,6 +182,17 @@
       "requirement": "optional",
       "provides": [],
       "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:llm-note",
+        "version": "1.0.5"
+      },
+      "role": "notes-and-logbook",
+      "requirement": "optional",
+      "provides": [],
+      "consumes": []
     }
   ],
   "composition_notes": {
@@ -196,5 +207,5 @@
       "overrides": {}
     }
   },
-  "content_hash": "293936e94ae1cd9c509dae5ad90df1e09a57cdd35d7bda1931a32c1762e61655"
+  "content_hash": "836f8e7eeeaf1d6108bab994a02e100b624035200c13903396d15d61043bb8f8"
 }

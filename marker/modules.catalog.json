@@ -54,7 +54,7 @@
         "repository": "https://github.com/open201miles/mile201"
       },
       "adapters": [],
-      "commit_sha": "c7895eee91973002fee373a36be600f7f485795c"
+      "commit_sha": "b50af0aabc1ce8e127b9f07f8ffdbe361656b47b"
     },
     {
       "schema": "ellmos.module.v2",
@@ -269,7 +269,7 @@
       "category": "control",
       "kind": "library",
       "status": "active",
-      "visibility": "public-candidate",
+      "visibility": "public",
       "provides": [
         "tasks.default",
         "tasks.workflow",
@@ -380,7 +380,7 @@
           "starter": "taskplan/starters/posix/pingpong.sh"
         }
       ],
-      "commit_sha": "f9ab4ee18ae46c11e4b6a1404b53309342b0731f"
+      "commit_sha": "6ed375c20d79a714f09a092ab327da322eb46b03"
     },
     {
       "schema": "ellmos.module.v2",
@@ -427,7 +427,7 @@
         "repository": "https://github.com/open201miles/usmc"
       },
       "adapters": [],
-      "commit_sha": "0c949787b2c5181375aa74a3f7504ae0cc819643"
+      "commit_sha": "1eafc88d2fd52e5fd6be0de7cc1afaa9ababf4e4"
     },
     {
       "schema": "ellmos.module.v2",
@@ -857,6 +857,58 @@
       },
       "adapters": [],
       "commit_sha": "87f8bf2decf7c2a614eee07a22c4161de9d64227"
+    },
+    {
+      "schema": "ellmos.module.v2",
+      "id": "llm-note",
+      "display_name": "llm-note",
+      "version": "1.0.5",
+      "description": "Local-first notes and notebooks an LLM assistant keeps for its user (capture, organize, recall) - SQLite + plain text, extracted from BACH Notizblock/Denkarium.",
+      "category": "memory",
+      "kind": "library",
+      "status": "released",
+      "visibility": "public",
+      "provides": [
+        "notes.local",
+        "notes.notebook"
+      ],
+      "requires": [],
+      "optional": [
+        "memory.curated",
+        "memory.organic",
+        "tasks.default"
+      ],
+      "conflicts": [],
+      "surfaces": [
+        "library",
+        "cli",
+        "ui"
+      ],
+      "ui": {
+        "surfaces": [
+          "/notizen"
+        ]
+      },
+      "state": {
+        "ownership": "module",
+        "location": "user-home"
+      },
+      "boundaries": {
+        "network": "none",
+        "data": "user-local",
+        "platforms": [
+          "windows",
+          "macos",
+          "linux"
+        ]
+      },
+      "source_of_truth": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/13upto200/llm-note"
+      },
+      "adapters": [],
+      "commit_sha": "641654d378c58c8c492b1da982f4de1901f5159e"
     }
   ]
 }

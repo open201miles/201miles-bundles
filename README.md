@@ -100,16 +100,16 @@ having, so those wait rather than ship diminished.
 
 The `marker` bundle binds the `mile201` runtime host and its modules to exact public commits (`marker/provider-pins.v1.json`; the overlay in `marker/` is generated from it by `tools/bind_marker.py`). The Python side is locked as well, so a fresh machine needs public sources only:
 
-- `marker/python-lock.txt` is a hash-locked requirements file, generated with `uv` from `marker/python-lock.in`. It pins the runtime dependencies of `mile201` and the 13 marker modules (FastAPI, Uvicorn, Pydantic, httpx, cryptography and what they need) and the build backends the modules build with (`setuptools`, `wheel`): 24 packages, every published file hash of each version. The same file serves Windows, macOS and Linux. It is made for Python 3.12; its first line says so, and the installer refuses another minor version.
+- `marker/python-lock.txt` is a hash-locked requirements file, generated with `uv` from `marker/python-lock.in`. It pins the runtime dependencies of `mile201` and the 14 marker modules (FastAPI, Uvicorn, Pydantic, httpx, cryptography and what they need) and the build backends the modules build with (`setuptools`, `wheel`, `hatchling`): 29 packages, every published file hash of each version. The same file serves Windows, macOS and Linux. It is made for Python 3.12; its first line says so, and the installer refuses another minor version.
 - The installer binds the file by its SHA-256. After `up --apply` has placed the modules, create the workspace environment:
 
 ```bash
 python -c "import hashlib; print(hashlib.sha256(open('marker/python-lock.txt','rb').read()).hexdigest())"
-# 54d9ababd81f405df62db3afd1d2e5fbdda99b4b3efe9cf27c55ab55c442ab79
+# 5c5dfaf0799678f1c58bf44229c1219fdf5ee0daa38f358e7e3343ff9ffaf167
 python ocean.py env --workspace <workspace> --lock marker/python-lock.txt --lock-sha256 <sha256> --apply
 ```
 
-`env --apply` installs the locked packages with `--require-hashes --only-binary=:all:` (the one step that downloads wheels) and builds the 13 modules from their placed sources against the locked backends, without dependencies or an index. The file needs LF line endings; `.gitattributes` keeps them in a Windows checkout, and a different hash is refused.
+`env --apply` installs the locked packages with `--require-hashes --only-binary=:all:` (the one step that downloads wheels) and builds the 14 modules from their placed sources against the locked backends, without dependencies or an index. The file needs LF line endings; `.gitattributes` keeps them in a Windows checkout, and a different hash is refused.
 
 To move a pin or a dependency: edit `marker/python-lock.in` or the pins, regenerate with `uv pip compile --generate-hashes --python-version 3.12 --no-header --no-annotate marker/python-lock.in` (the output is the same for `--python-platform x86_64-pc-windows-msvc`, `aarch64-apple-darwin` and `x86_64-unknown-linux-gnu`), keep the three comment lines at the top of the lock, and update the SHA-256 here and in `README_de.md`. `tests/test_python_lock.py` fails until both agree.
 
