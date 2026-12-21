@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Offline standard-library public projection gate for JSON, canonical hashes, catalog and contract pins, receipt targets, banners and embedded previews, with drift fixtures and bilingual usage documentation.
 
 ### Changed
+- The `mile201` pin of the `marker` bundle moves from `e350df1` to `3615ef7`: a worker that lets agents switched on for it work through the open tasks assigned to them, and the endpoints to list, install and remove modules. The database moves to schema 8; an older host refuses it, so keep the backup from before the update.
 - The `marker` bundle moves to version 0.2.45 of the shared GUI and to `mile201` `e350df1`. Both are needed for schedules that start agents. The host also refuses a database that a newer version has already changed.
 - The `marker` bundle offers `llm-note` 1.0.5 as an optional module, so a fresh installation gets the notes page. The Python lock gains its build backend `hatchling` (five packages, no other version moved).
 - The `mile201` pin of the `marker` bundle moves from `c7895ee` to `b50af0a` (notes, stored schedules, module roles, agents that work on tasks and keep notes, model choice), the `task-master` pin from `f9ab4ee` to `6ed375c`, the `USMC` pin from `0c94978` to `1eafc88` (agents need its scoped entries). The newer `task-master` manifest is marked public, which the host requires before it offers the module's roles.
