@@ -12,9 +12,9 @@
   },
   "gui_release": {
     "tag": "v0.2.46",
-    "source_commit": "b8ab47e282dae04e53d7ea8bce70a672b788a758",
-    "archive_sha256": "b137fe05d73bda6b7949ac57b8a7729e6f0ef7b50f49ddf4b7ef6d57b22daaff",
-    "dist_manifest_sha256": "7ec3fe43e91b748929da7c246f8598180905298bfe969d1fa541a0b7a9014628"
+    "source_commit": "587e29666bfaa34b3315e01b5ede7a831cb4bff3",
+    "archive_sha256": "87cd3539504aba9d92c0553cd60e7f0154eec26f62eb8e2b0c16634f3299dd3c",
+    "dist_manifest_sha256": "9ef50a91562d6e75694aa3ffc3c744834d86e8bd253a6deb2828799840ea2200"
   },
   "providers": [
     {
@@ -84,7 +84,7 @@
     {
       "id": "ellmos-system-gui",
       "repository": "https://github.com/open201miles/201miles-universal-gui",
-      "commit": "b8ab47e282dae04e53d7ea8bce70a672b788a758",
+      "commit": "587e29666bfaa34b3315e01b5ede7a831cb4bff3",
       "scope": "public-commit",
       "required_capability": "gui.static.distribution",
       "manifest_path": "ellmos-module.v2.json",

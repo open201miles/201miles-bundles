@@ -95,7 +95,7 @@
         "path": ".",
         "repository": "https://github.com/open201miles/201miles-universal-gui"
       },
-      "commit_sha": "b8ab47e282dae04e53d7ea8bce70a672b788a758"
+      "commit_sha": "587e29666bfaa34b3315e01b5ede7a831cb4bff3"
     },
     {
       "schema": "ellmos.module.v2",
