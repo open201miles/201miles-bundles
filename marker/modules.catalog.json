@@ -54,7 +54,7 @@
         "repository": "https://github.com/open201miles/mile201"
       },
       "adapters": [],
-      "commit_sha": "3615ef7fdb746944d0da0e12a2f3b8670e58c1e9"
+      "commit_sha": "b77172f9feaed497729683cd518c1b50210b1c1e"
     },
     {
       "schema": "ellmos.module.v2",
@@ -427,7 +427,7 @@
         "repository": "https://github.com/open201miles/usmc"
       },
       "adapters": [],
-      "commit_sha": "1eafc88d2fd52e5fd6be0de7cc1afaa9ababf4e4"
+      "commit_sha": "78dcdd9a652ad39fcde60c483d9fae93908fe873"
     },
     {
       "schema": "ellmos.module.v2",
@@ -622,7 +622,7 @@
         "repository": "https://github.com/open201miles/lock-master"
       },
       "adapters": [],
-      "commit_sha": "4ddcfd5eb5ad995e87a3e7f34042ce41cbce4ca8"
+      "commit_sha": "167d0525d6d708ac9469603eb8cebb001bd2fe67"
     },
     {
       "schema": "ellmos.module.v2",
