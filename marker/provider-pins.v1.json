@@ -20,7 +20,7 @@
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "3615ef7fdb746944d0da0e12a2f3b8670e58c1e9",
+      "commit": "b77172f9feaed497729683cd518c1b50210b1c1e",
       "scope": "public-commit",
       "required_capability": "runtime.host",
       "manifest_path": "ellmos-module.v2.json",
@@ -450,7 +450,7 @@
     {
       "id": "USMC",
       "repository": "https://github.com/open201miles/usmc",
-      "commit": "1eafc88d2fd52e5fd6be0de7cc1afaa9ababf4e4",
+      "commit": "78dcdd9a652ad39fcde60c483d9fae93908fe873",
       "scope": "public-commit",
       "required_capability": null,
       "manifest_path": "ellmos-module.v2.json",
@@ -661,11 +661,11 @@
     {
       "id": "lock-master",
       "repository": "https://github.com/open201miles/lock-master",
-      "commit": "4ddcfd5eb5ad995e87a3e7f34042ce41cbce4ca8",
+      "commit": "167d0525d6d708ac9469603eb8cebb001bd2fe67",
       "scope": "public-commit",
       "required_capability": null,
       "manifest_path": "ellmos-module.v2.json",
-      "manifest_sha256": "52fd7faa8b8606c9e9946e3827719e1c72a8ae03acfc3302cec18b901f33e0be",
+      "manifest_sha256": "076dc46f1ba7b6f1ad784b20a4516ff0e7be666746ef2c2a042056e9d3f818a2",
       "manifest": {
         "schema": "ellmos.module.v2",
         "id": "lock-master",
@@ -716,7 +716,7 @@
         "source_of_truth": {
           "type": "git-repository",
           "path": ".",
-          "repository": "https://github.com/ellmos-ai/lock-master"
+          "repository": "https://github.com/open201miles/lock-master"
         },
         "adapters": []
       }

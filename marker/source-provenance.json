@@ -17,7 +17,7 @@
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "3615ef7fdb746944d0da0e12a2f3b8670e58c1e9",
+      "commit": "b77172f9feaed497729683cd518c1b50210b1c1e",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "4434ffcff694a76b6456f59538ae04ffd692c0a725f189706e5fbfcc988b5e5a",
       "provider_declared_source": {
@@ -89,7 +89,7 @@
     {
       "id": "USMC",
       "repository": "https://github.com/open201miles/usmc",
-      "commit": "1eafc88d2fd52e5fd6be0de7cc1afaa9ababf4e4",
+      "commit": "78dcdd9a652ad39fcde60c483d9fae93908fe873",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "da81bb5a3ead8acb1ca4b0e289bbaa7bfe89c343cf3346c7f8069e5466d580b5",
       "provider_declared_source": {
@@ -125,13 +125,13 @@
     {
       "id": "lock-master",
       "repository": "https://github.com/open201miles/lock-master",
-      "commit": "4ddcfd5eb5ad995e87a3e7f34042ce41cbce4ca8",
+      "commit": "167d0525d6d708ac9469603eb8cebb001bd2fe67",
       "source_availability": "public-commit",
-      "provider_manifest_sha256": "52fd7faa8b8606c9e9946e3827719e1c72a8ae03acfc3302cec18b901f33e0be",
+      "provider_manifest_sha256": "076dc46f1ba7b6f1ad784b20a4516ff0e7be666746ef2c2a042056e9d3f818a2",
       "provider_declared_source": {
         "type": "git-repository",
         "path": ".",
-        "repository": "https://github.com/ellmos-ai/lock-master"
+        "repository": "https://github.com/open201miles/lock-master"
       }
     },
     {
@@ -197,7 +197,7 @@
   ],
   "inputs_sha256": {
     "system.v1.json": "b444ccea0e37a0a52247493f7c16770a5528ad6480a487679f4960d09a75d5e4",
-    "modules.catalog.json": "30c1287e52fb071969612c62e9d542ea0c349d127cf275724452cf88efaf3ec5",
-    "component-bindings.json": "d558100102b6347cc20722ee6a05dbd1cbbaf061dcbadf9d3f7502d79ddad11f"
+    "modules.catalog.json": "dc4177a58de5b32cf6efe545d936873f4131ea54189f80d1dec5e855cfef61f7",
+    "component-bindings.json": "62176966ba7bd8d1b3d16ea8e75e2006d9703f801c0873dd8a507e080701e392"
   }
 }
