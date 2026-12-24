@@ -1,5 +1,9 @@
 # Security Policy — bundles
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 ## Overview
 
 `bundles` provides the declarative recipe layer of the ellmos ecosystem: bundle manifests, catalogues, and composition knowledge. Security in `bundles` centers around static declarative integrity, cryptographic hash verification, zero external network egress, and non-elevated tooling.
