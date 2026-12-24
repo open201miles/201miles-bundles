@@ -12,15 +12,15 @@
   },
   "gui_release": {
     "tag": "v0.2.46",
-    "source_commit": "cc9d521c21c09f69e2f5c6fbe9e48c2377375023",
-    "archive_sha256": "7ae3a842b0a0a5313e9e585017c025998bae5cfa63d2ebcfd1112659bd925a3b",
-    "dist_manifest_sha256": "14ac00b582a26b87f949a989173e0c78b7510df7f4d52a59632e1f63f68efbc0"
+    "source_commit": "b8ab47e282dae04e53d7ea8bce70a672b788a758",
+    "archive_sha256": "b137fe05d73bda6b7949ac57b8a7729e6f0ef7b50f49ddf4b7ef6d57b22daaff",
+    "dist_manifest_sha256": "7ec3fe43e91b748929da7c246f8598180905298bfe969d1fa541a0b7a9014628"
   },
   "providers": [
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "047151b83a9ffa43a523702baf8586f99f47f5ec",
+      "commit": "2f249071826ffb63cd7f5be6537ded54d6f17188",
       "scope": "public-commit",
       "required_capability": "runtime.host",
       "manifest_path": "ellmos-module.v2.json",
@@ -84,7 +84,7 @@
     {
       "id": "ellmos-system-gui",
       "repository": "https://github.com/open201miles/201miles-universal-gui",
-      "commit": "cc9d521c21c09f69e2f5c6fbe9e48c2377375023",
+      "commit": "b8ab47e282dae04e53d7ea8bce70a672b788a758",
       "scope": "public-commit",
       "required_capability": "gui.static.distribution",
       "manifest_path": "ellmos-module.v2.json",
@@ -254,11 +254,11 @@
     {
       "id": "assistant-core",
       "repository": "https://github.com/open201miles/assistant-core",
-      "commit": "e498c991090ab72b9ba32b2ac21b402b3be96936",
+      "commit": "3c44d2fc484cf3a064abec5985a0933d4379b113",
       "scope": "public-commit",
       "required_capability": "messages.orders",
       "manifest_path": "ellmos-module.v2.json",
-      "manifest_sha256": "ace8cbc23f4d88adfcddecb8332712102b9d81f3dab2053dbfea98d9c5de3c42",
+      "manifest_sha256": "406101c7a9b071c1176b69d9e6296337bf7958c4cb87e1e2a5c4c67d0ce677fc",
       "manifest": {
         "schema": "ellmos.module.v2",
         "id": "assistant-core",
@@ -275,7 +275,9 @@
         },
         "provides": [
           "messages.orders",
-          "notifications.dispatch"
+          "notifications.dispatch",
+          "life.calendar",
+          "life.routines"
         ],
         "requires": [],
         "optional": [],

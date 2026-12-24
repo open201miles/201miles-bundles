@@ -54,7 +54,7 @@
         "repository": "https://github.com/open201miles/mile201"
       },
       "adapters": [],
-      "commit_sha": "047151b83a9ffa43a523702baf8586f99f47f5ec"
+      "commit_sha": "2f249071826ffb63cd7f5be6537ded54d6f17188"
     },
     {
       "schema": "ellmos.module.v2",
@@ -95,7 +95,7 @@
         "path": ".",
         "repository": "https://github.com/open201miles/201miles-universal-gui"
       },
-      "commit_sha": "cc9d521c21c09f69e2f5c6fbe9e48c2377375023"
+      "commit_sha": "b8ab47e282dae04e53d7ea8bce70a672b788a758"
     },
     {
       "schema": "ellmos.module.v2",
@@ -218,7 +218,9 @@
       },
       "provides": [
         "messages.orders",
-        "notifications.dispatch"
+        "notifications.dispatch",
+        "life.calendar",
+        "life.routines"
       ],
       "requires": [],
       "optional": [],
@@ -255,7 +257,7 @@
         "repository": "https://github.com/open201miles/assistant-core"
       },
       "adapters": [],
-      "commit_sha": "e498c991090ab72b9ba32b2ac21b402b3be96936"
+      "commit_sha": "3c44d2fc484cf3a064abec5985a0933d4379b113"
     },
     {
       "schema": "ellmos.module.v2",

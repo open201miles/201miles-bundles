@@ -11,7 +11,7 @@
       "component_type": "module",
       "catalog_id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "047151b83a9ffa43a523702baf8586f99f47f5ec",
+      "commit": "2f249071826ffb63cd7f5be6537ded54d6f17188",
       "placement_id": "mile201",
       "required_provides": [
         "runtime.host"
@@ -44,7 +44,7 @@
       "component_type": "module",
       "catalog_id": "assistant-core",
       "repository": "https://github.com/open201miles/assistant-core",
-      "commit": "e498c991090ab72b9ba32b2ac21b402b3be96936",
+      "commit": "3c44d2fc484cf3a064abec5985a0933d4379b113",
       "placement_id": "assistant-core",
       "required_provides": [
         "messages.orders"
@@ -162,5 +162,5 @@
       "provider_manifest": "ellmos-module.v2.json"
     }
   },
-  "content_hash": "5be0022fdb766daecc28682d695509d9318fd70961eca26144735992ebab8217"
+  "content_hash": "800a68e03365b6ce18ed61b8be2aad37c5a096deb3cdf2f7bb450eda332a03ca"
 }
