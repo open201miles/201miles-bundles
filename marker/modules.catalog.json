@@ -54,12 +54,12 @@
         "repository": "https://github.com/open201miles/mile201"
       },
       "adapters": [],
-      "commit_sha": "b77172f9feaed497729683cd518c1b50210b1c1e"
+      "commit_sha": "047151b83a9ffa43a523702baf8586f99f47f5ec"
     },
     {
       "schema": "ellmos.module.v2",
       "id": "ellmos-system-gui",
-      "version": "0.2.45",
+      "version": "0.2.46",
       "display_name": "ELLMOS System GUI",
       "category": "runtime",
       "kind": "ui",
@@ -95,7 +95,7 @@
         "path": ".",
         "repository": "https://github.com/open201miles/201miles-universal-gui"
       },
-      "commit_sha": "bf29149bf161addf3c7ee4bd0d3b1199e9ece26c"
+      "commit_sha": "cc9d521c21c09f69e2f5c6fbe9e48c2377375023"
     },
     {
       "schema": "ellmos.module.v2",
@@ -622,7 +622,7 @@
         "repository": "https://github.com/open201miles/lock-master"
       },
       "adapters": [],
-      "commit_sha": "167d0525d6d708ac9469603eb8cebb001bd2fe67"
+      "commit_sha": "bde34de476836b4cfa1522ff464b0638d231b6f6"
     },
     {
       "schema": "ellmos.module.v2",

@@ -11,7 +11,7 @@
       "component_type": "module",
       "catalog_id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "b77172f9feaed497729683cd518c1b50210b1c1e",
+      "commit": "047151b83a9ffa43a523702baf8586f99f47f5ec",
       "placement_id": "mile201",
       "required_provides": [
         "runtime.host"
@@ -99,7 +99,7 @@
       "component_type": "module",
       "catalog_id": "lock-master",
       "repository": "https://github.com/open201miles/lock-master",
-      "commit": "167d0525d6d708ac9469603eb8cebb001bd2fe67",
+      "commit": "bde34de476836b4cfa1522ff464b0638d231b6f6",
       "placement_id": "lock-master",
       "required_provides": [
         "control.locks"
@@ -162,5 +162,5 @@
       "provider_manifest": "ellmos-module.v2.json"
     }
   },
-  "content_hash": "cae9c9e757dbf44290a9be5e0391d1b9fced53d225ac77425e0ed4ef603746a0"
+  "content_hash": "5be0022fdb766daecc28682d695509d9318fd70961eca26144735992ebab8217"
 }
