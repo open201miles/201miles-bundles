@@ -44,7 +44,7 @@
       "type": "module",
       "ref": {
         "ref": "module:ellmos-system-gui",
-        "version": "0.2.46"
+        "version": "0.2.47"
       },
       "role": "shared-operator-gui-distribution",
       "requirement": "required",
@@ -207,5 +207,5 @@
       "overrides": {}
     }
   },
-  "content_hash": "88862c2bacfb95de8867a2975c1ba600e726f439a1c1f38cabe4e0d04a99fa66"
+  "content_hash": "c885d4e90d1306a9fcadfc34021b5f36e57ab8a07a940eebc8d1e825173e3783"
 }
