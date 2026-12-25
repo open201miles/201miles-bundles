@@ -33,3 +33,10 @@ def test_changed_pin_is_reported_as_drift(tmp_path: Path) -> None:
     result = run("--check", "--root", str(tmp_path))
     assert result.returncode == 1
     assert "marker/component-bindings.json" in result.stdout
+
+
+def test_recipe_names_the_version_of_the_pinned_gui_release() -> None:
+    pins = json.loads((ROOT / "marker/provider-pins.v1.json").read_text(encoding="utf-8"))
+    recipe = json.loads((ROOT / "manifests/bundles/marker/bundle.v1.json").read_text(encoding="utf-8"))
+    versions = {row["ref"]["ref"]: row["ref"]["version"] for row in recipe["components"]}
+    assert "v" + versions["module:ellmos-system-gui"] == pins["gui_release"]["tag"]
