@@ -8,16 +8,16 @@
     "marker_skill_references": 0
   },
   "gui_release": {
-    "tag": "v0.2.45",
-    "source_commit": "bf29149bf161addf3c7ee4bd0d3b1199e9ece26c",
-    "archive_sha256": "10b3e9ef5ec6e52695b728799ec5b4555d60b0f1648f17e950cbf20600ab78c9",
-    "dist_manifest_sha256": "f920e14bf4451051b40d5abf7ccd2b7de73440fcd8adb818b1c315edbe8bc6cb"
+    "tag": "v0.2.46",
+    "source_commit": "587e29666bfaa34b3315e01b5ede7a831cb4bff3",
+    "archive_sha256": "87cd3539504aba9d92c0553cd60e7f0154eec26f62eb8e2b0c16634f3299dd3c",
+    "dist_manifest_sha256": "9ef50a91562d6e75694aa3ffc3c744834d86e8bd253a6deb2828799840ea2200"
   },
   "providers": [
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "b77172f9feaed497729683cd518c1b50210b1c1e",
+      "commit": "2f249071826ffb63cd7f5be6537ded54d6f17188",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "4434ffcff694a76b6456f59538ae04ffd692c0a725f189706e5fbfcc988b5e5a",
       "provider_declared_source": {
@@ -29,9 +29,9 @@
     {
       "id": "ellmos-system-gui",
       "repository": "https://github.com/open201miles/201miles-universal-gui",
-      "commit": "bf29149bf161addf3c7ee4bd0d3b1199e9ece26c",
+      "commit": "587e29666bfaa34b3315e01b5ede7a831cb4bff3",
       "source_availability": "public-commit",
-      "provider_manifest_sha256": "d69ca289bdec5a42c4ebeead19159f8095a6d53ee614df72595fc299b9ab04e9",
+      "provider_manifest_sha256": "ce8b31417631d679a9940fd9739d90fece5924cf726b242547dda1e5124332b7",
       "provider_declared_source": {
         "type": "git-repository",
         "path": ".",
@@ -65,9 +65,9 @@
     {
       "id": "assistant-core",
       "repository": "https://github.com/open201miles/assistant-core",
-      "commit": "e498c991090ab72b9ba32b2ac21b402b3be96936",
+      "commit": "3c44d2fc484cf3a064abec5985a0933d4379b113",
       "source_availability": "public-commit",
-      "provider_manifest_sha256": "ace8cbc23f4d88adfcddecb8332712102b9d81f3dab2053dbfea98d9c5de3c42",
+      "provider_manifest_sha256": "406101c7a9b071c1176b69d9e6296337bf7958c4cb87e1e2a5c4c67d0ce677fc",
       "provider_declared_source": {
         "type": "git-repository",
         "path": ".",
@@ -125,7 +125,7 @@
     {
       "id": "lock-master",
       "repository": "https://github.com/open201miles/lock-master",
-      "commit": "167d0525d6d708ac9469603eb8cebb001bd2fe67",
+      "commit": "bde34de476836b4cfa1522ff464b0638d231b6f6",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "076dc46f1ba7b6f1ad784b20a4516ff0e7be666746ef2c2a042056e9d3f818a2",
       "provider_declared_source": {
@@ -197,7 +197,7 @@
   ],
   "inputs_sha256": {
     "system.v1.json": "b444ccea0e37a0a52247493f7c16770a5528ad6480a487679f4960d09a75d5e4",
-    "modules.catalog.json": "dc4177a58de5b32cf6efe545d936873f4131ea54189f80d1dec5e855cfef61f7",
-    "component-bindings.json": "62176966ba7bd8d1b3d16ea8e75e2006d9703f801c0873dd8a507e080701e392"
+    "modules.catalog.json": "c3d8eb6935af88fadf1520dc0ecba8d63ffe64aba19a3b3aeac44848a81fb842",
+    "component-bindings.json": "a00e8468a4eddd53859e7e5a999edd34d77006e27ae2ec3c7993d7c15cec9953"
   }
 }
