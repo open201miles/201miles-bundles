@@ -8,16 +8,16 @@
     "marker_skill_references": 0
   },
   "gui_release": {
-    "tag": "v0.2.46",
-    "source_commit": "587e29666bfaa34b3315e01b5ede7a831cb4bff3",
-    "archive_sha256": "87cd3539504aba9d92c0553cd60e7f0154eec26f62eb8e2b0c16634f3299dd3c",
-    "dist_manifest_sha256": "9ef50a91562d6e75694aa3ffc3c744834d86e8bd253a6deb2828799840ea2200"
+    "tag": "v0.2.47",
+    "source_commit": "796a1a06a106ec4218c921bdaa25b775f95d5e31",
+    "archive_sha256": "ac416434175c51e3b2b67b1e074e13379f037393346379d2751027a8f434cf46",
+    "dist_manifest_sha256": "a347694de761864baf00e594c1605bb0e715896fa84d7eb88830b6d845756edf"
   },
   "providers": [
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "2f249071826ffb63cd7f5be6537ded54d6f17188",
+      "commit": "3b27bd94ace09b20bd232e94237cecfeaac286b9",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "4434ffcff694a76b6456f59538ae04ffd692c0a725f189706e5fbfcc988b5e5a",
       "provider_declared_source": {
@@ -29,9 +29,9 @@
     {
       "id": "ellmos-system-gui",
       "repository": "https://github.com/open201miles/201miles-universal-gui",
-      "commit": "587e29666bfaa34b3315e01b5ede7a831cb4bff3",
+      "commit": "796a1a06a106ec4218c921bdaa25b775f95d5e31",
       "source_availability": "public-commit",
-      "provider_manifest_sha256": "ce8b31417631d679a9940fd9739d90fece5924cf726b242547dda1e5124332b7",
+      "provider_manifest_sha256": "3a1980f9b027fd2d369941d09bb4f2d2c3d985c6aae89117af27c9056bbe39e0",
       "provider_declared_source": {
         "type": "git-repository",
         "path": ".",
@@ -196,8 +196,8 @@
     }
   ],
   "inputs_sha256": {
-    "system.v1.json": "29dc399bf5343f82205e1061458143e9ad06ce0ccefdcb63f3dcac0c9990da10",
-    "modules.catalog.json": "c3d8eb6935af88fadf1520dc0ecba8d63ffe64aba19a3b3aeac44848a81fb842",
-    "component-bindings.json": "a00e8468a4eddd53859e7e5a999edd34d77006e27ae2ec3c7993d7c15cec9953"
+    "system.v1.json": "4505e702f36b8e1a5906437ad86da9aedf7dbd0199b223ee8be23231258dcebc",
+    "modules.catalog.json": "1bd82b4c502c0a81240689392cc30b722b3a752b1758fcfa0af5a87db7897d63",
+    "component-bindings.json": "2c226b07dacef49570428a3d22f3102bf36631078514ebff6eaa22a55003fd19"
   }
 }
