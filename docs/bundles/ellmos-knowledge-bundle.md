@@ -23,7 +23,7 @@ Der Schnitt gegen das [Document-Handler-Bundle](ellmos-doc-handler-bundle.md) is
 
 ## Säule: woher sie kommt
 
-Diese Säule steht **nicht** im Manifest, sondern im Katalog. `manifests/bundles.catalog.v1.json` führt unter `pillars.omissions.approval_pinned` wörtlich *„intended pillar domain, not written“* — und den Grund: Der Manifest-Hash ist durch eine lebende Freigabe (`manifests/module-readme-discovery.approvals.v1.json`, `default_action: deny`) festgenagelt. Ein zusätzliches Feld würde eine erteilte Freigabe stillschweigend entwerten. Der Banner nimmt die Säule also aus dem Katalog, wo sie belegt ist, statt sie zu raten — und diese Seite sagt es, statt es zu verschweigen.
+Der [Katalog](../../manifests/bundles.catalog.v1.json) ordnet dieses Bundle unter `pillars.omissions.approval_pinned` der Säule „domain“ zu. Im Manifest bleibt das Feld frei, weil eine Freigabe an den bisherigen Hash gebunden ist. Die Freigabedatei liegt im Quellprojekt und gehört nicht zur öffentlichen Ausgabe. Für die Zuordnung im Banner genügt der Eintrag im Katalog.
 
 ## Das Bild: Frachtwasser
 
