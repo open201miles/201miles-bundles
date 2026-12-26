@@ -36,11 +36,11 @@ arbeitsfähige Einheit bilden, welche Rolle jede füllt, was sie bereitstellt un
 welche Alternativen abgewogen wurden. Sie sind maschinenlesbar, man kann mit ihnen rechnen — aber
 hier startet nichts.
 
-Einen Installer gibt es noch nicht und eine eigene Laufzeit auch nicht; ein Rezept wird deshalb
-von einem Agenten-CLI ausgeführt, das Sie ohnehin betreiben. Das Vollsystem, das diese Rezepte
-einmal konsumieren wird, entsteht in einem eigenen Repository: dem [**201miles-adaptive-installer**](https://github.com/open201miles/201miles-adaptive-installer). Die Trennung ist
-Absicht — die Rezepte sind Monate vor dem System fertig, und ein Repository, das Rezepte unter dem
-Namen des Systems ausliefert, verspräche etwas, das es noch nicht gibt.
+Für **mile201** liest der [201miles-adaptive-installer](https://github.com/open201miles/201miles-adaptive-installer) das Rezept `marker`,
+legt die Quellen ab und richtet den lokalen Host ein. Die
+[Installationsanleitung](#die-komposition-marker-aus-öffentlichen-quellen-starten)
+steht weiter unten. Die übrigen Rezepte beschreiben, wie sich Komponenten kombinieren
+lassen. Prüfe vor dem Einsatz die Anleitung der jeweiligen Komponente.
 
 ## Warum ein Rezept überhaupt veröffentlichenswert ist
 
@@ -102,13 +102,21 @@ wertvoll macht — solche warten lieber, statt beschnitten zu erscheinen.
 
 Das Bundle `marker` bindet den Laufzeit-Host `mile201` und seine Module an exakte öffentliche Commits (`marker/provider-pins.v1.json`; die Überlagerung in `marker/` erzeugt `tools/bind_marker.py` daraus). Auch die Python-Seite ist gesperrt, eine frische Maschine braucht also nur öffentliche Quellen:
 
-- `marker/python-lock.txt` ist eine Requirements-Datei mit Hashes, mit `uv` aus `marker/python-lock.in` erzeugt. Sie legt die Laufzeitabhängigkeiten von `mile201` und den 14 marker-Modulen fest (FastAPI, Uvicorn, Pydantic, httpx, cryptography und deren Abhängigkeiten) sowie die Build-Backends, mit denen die Module gebaut werden (`setuptools`, `wheel`, `hatchling`): 29 Pakete, je Version alle veröffentlichten Dateihashes. Dieselbe Datei gilt für Windows, macOS und Linux. Sie ist für Python 3.12 gemacht; die erste Zeile sagt es, und der Installer weist eine andere Nebenversion ab.
-- Der Installer bindet die Datei über ihren SHA-256. Nachdem `up --apply` die Module platziert hat, legst du die Workspace-Umgebung an:
+- `marker/python-lock.txt` ist eine Requirements-Datei mit Hashes, mit `uv` aus `marker/python-lock.in` erzeugt. Sie enthält die Abhängigkeiten für 14 Quellmodule (den Host `mile201` und 13 weitere Module), darunter FastAPI, Uvicorn, Pydantic, httpx und cryptography, sowie die Werkzeuge zum Bauen der Module (`setuptools`, `wheel`, `hatchling`): 29 Pakete, je Version alle veröffentlichten Dateihashes. Dieselbe Datei gilt für Windows, macOS und Linux. Sie ist für Python 3.12 gemacht; die erste Zeile sagt es, und der Installer weist eine andere Nebenversion ab.
+- Die Oberfläche kommt aus einem separaten Release-Archiv. Hole nach der
+  [Anleitung des Installers](https://github.com/open201miles/201miles-adaptive-installer#quickstart--usage) das dazu passende Rezept
+  und das Skill-Verzeichnis. Prüfe den Plan mit `plan` und richte die Komponenten
+  mit `up --apply` ein. Der Installer gibt den genauen Rezeptstand vor.
+  Führe die folgenden Befehle im Verzeichnis des Installers aus. Das Rezept
+  liegt hier unter `../bundles`, der Arbeitsbereich unter `../mile201-workspace`.
+  Vergleiche den erwarteten Hash mit dem zugehörigen Release. Kopple nur das
+  vorgesehene lokale Gerät.
 
 ```bash
-python -c "import hashlib; print(hashlib.sha256(open('marker/python-lock.txt','rb').read()).hexdigest())"
-# 5c5dfaf0799678f1c58bf44229c1219fdf5ee0daa38f358e7e3343ff9ffaf167
-python ocean.py env --workspace <workspace> --lock marker/python-lock.txt --lock-sha256 <sha256> --apply
+python ocean.py env --workspace ../mile201-workspace --lock ../bundles/marker/python-lock.txt \
+  --lock-sha256 5c5dfaf0799678f1c58bf44229c1219fdf5ee0daa38f358e7e3343ff9ffaf167 --apply
+python ocean.py start --workspace ../mile201-workspace
+python ocean.py pair --workspace ../mile201-workspace
 ```
 
 `env --apply` installiert die gesperrten Pakete mit `--require-hashes --only-binary=:all:` (der einzige Schritt, der Wheels herunterlädt) und baut die 14 Module aus ihren platzierten Quellen gegen die gesperrten Backends, ohne Abhängigkeiten und ohne Index. Die Datei braucht LF-Zeilenenden; `.gitattributes` erhält sie im Windows-Checkout, ein abweichender Hash wird abgewiesen.
@@ -128,36 +136,29 @@ Einen Pin oder eine Abhängigkeit ändern: `marker/python-lock.in` oder die Pins
 | `class` | `platform`, `domain` und `hosted-private` sind funktional; `choice` ist ein Auswahlregister; `synthetic` expandiert auf seine Mitglieder |
 | `content_hash` | über das Manifest ohne dieses Feld — dadurch an Ort und Stelle prüfbar |
 
-## Kompositions-Lebenszyklus und Laufzeit-Ausführung
-
-Ein Bundle-Manifest wird von einer Agenten-Laufzeit (wie dem `201miles-adaptive-installer` oder einem Agenten-CLI) über einen deterministischen, vierstufigen Kompositionsprozess ausgeführt:
+## Vom Marker-Rezept zum laufenden Arbeitsbereich
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Entwickler as Entwickler / Agenten-CLI
-    participant Katalog as Manifest-Katalog
-    participant Manifest as Bundle-Manifest
-    participant Graph as Faehigkeiten-Resolver
-    participant Laufzeit as Agenten-Laufzeit (Adaptive Installer)
-
-    Entwickler ->> Katalog: Bundle anfordern (z. B. ellmos-working-memory-bundle)
-    Katalog -->> Entwickler: Manifest-Referenz und Schema (v1) bereitstellen
-    Entwickler ->> Manifest: JSON-Manifest laden und content_hash validieren
-    Manifest -->> Entwickler: Komponentendefinitionen, Rollen und Auswahllogik
-    Entwickler ->> Graph: Faehigkeiten-Graph aufbauen (provides / consumes)
-    Graph ->> Graph: Benoetigte Faehigkeiten zuordnen und Auswahlgruppen aufloesen
-    Graph -->> Laufzeit: Kompositionsgraph uebergeben
-    Laufzeit ->> Laufzeit: Module, Skills und Zugangsflaechen instanziieren
-    Laufzeit -->> Entwickler: Arbeitsfaehige Agenteneinheit einsatzbereit
+    actor Betreiber
+    participant Installer as 201miles-adaptive-installer
+    participant Rezept as marker
+    participant Arbeitsbereich
+    Betreiber ->> Installer: plan
+    Installer ->> Rezept: Quellen und Zuordnungen prüfen
+    Installer -->> Betreiber: Auswahl und Hindernisse anzeigen
+    Betreiber ->> Installer: up --apply
+    Installer ->> Arbeitsbereich: Geprüfte Module und Oberfläche ablegen
+    Betreiber ->> Installer: env --apply
+    Installer ->> Arbeitsbereich: Python-Umgebung einrichten
+    Betreiber ->> Installer: start
+    Arbeitsbereich -->> Betreiber: Status des lokalen Dienstes
 ```
 
-### Ausführungsphasen
-
-1. **Auffinden & Verifikation**: Der Aufrufer fragt `manifests/bundles.catalog.v1.json` an, liest das Ziel-Bundle-Manifest ein und verifiziert dessen kryptographischen `content_hash` gegen die deklarierten Schema-Vorgaben (`ellmos.bundle.v1`).
-2. **Fähigkeiten-Graph-Konstruktion**: Der Resolver erfasst alle Komponenteneinträge (`modules`, `skills`, `access surfaces`, `software apps`) und erstellt einen gerichteten azyklischen Graphen aus `provides`- und `consumes`-Abhängigkeiten.
-3. **Auswahl- & Constraint-Auflösung**: Bei vorhandenen `choice_groups` bestimmt der Resolver die am besten passende konkrete Komponente anhand der Umgebungsbedingungen und Host-Berechtigungen.
-4. **Laufzeit-Aktivierung**: Der Aufrufer oder die konsumierende Laufzeit (`201miles-adaptive-installer`) instanziiert die aufgelösten Komponenten in topologischer Reihenfolge und bindet Schnittstellen sowie Zugangsflächen an.
+Prüfe die Installation mit `python ocean.py status --workspace ../mile201-workspace`.
+Kontrolliere die gemeldeten Komponenten und die Oberfläche in einer gekoppelten Sitzung.
+Ob ein Modul installiert ist und welche Rechte es hat, zeigt erst der tatsächlich
+eingerichtete Arbeitsbereich.
 
 ## Status: die Ampel
 
@@ -263,7 +264,7 @@ weiterer Rezepte.
 
 ## Banner & Seiten
 
-**Status: Die Serie steht.** Alle 14 Serien-Bundles haben einen Banner, eine deutsche Seite und eine
+**Status: Die Serie steht.** Alle 15 Bundles haben einen Banner, eine deutsche Seite und eine
 in sich geschlossene lokale Vorschau. Das Design wurde am Piloten
 (`ellmos-daily-life-bundle`) abgenommen und ist seitdem eingefroren: Paletten, Template und
 Generator bewegen sich nicht mehr, die Serie ergänzt nur noch Szenen und schleift über den
@@ -341,6 +342,6 @@ SVG: keine externen Schriften, keine Rastergrafiken, keine Netzverweise.
 
 MIT, am 2026-08-08 vom Eigentümer gewählt und als [`LICENSE`](LICENSE) committet. Sie erfasst
 alles in diesem Repository — Manifeste, Contracts, Dokumentation und Tools gleichermaßen; separat
-zu lizenzierenden Fremdcode gibt es nicht, da beide Skripte unter `tools/` ausschließlich die
+zu lizenzierenden Fremdcode gibt es nicht, da die Skripte unter `tools/` ausschließlich die
 Python-Standardbibliothek nutzen. Damit ist der Lizenzteil der Publikationsprüfung erledigt; deren
 Rechts- und Privacy-Teil bleibt offen, je Welle.

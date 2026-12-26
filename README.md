@@ -35,11 +35,11 @@ knowledge.
 unit, which role each fills, what it provides and consumes, and which alternatives were weighed.
 They are machine-readable and you can compute with them — but nothing here starts.
 
-There is no installer yet and no runtime of our own yet, so a recipe is executed by an agent CLI
-you already run. The full system that will eventually consume these recipes is built in a
-separate repository, the [**201miles-adaptive-installer**](https://github.com/open201miles/201miles-adaptive-installer). Keeping the two apart is deliberate: the recipes are ready
-months before the system is, and a repository that shipped recipes under the system's name would
-be promising something that does not exist yet.
+For **mile201**, the [201miles-adaptive-installer](https://github.com/open201miles/201miles-adaptive-installer) reads the `marker` recipe,
+places the sources and prepares the local host. Start with the
+[installation steps below](#run-the-marker-composition-from-public-sources).
+The other recipes document how to compose components. Check each component's
+setup instructions before using it.
 
 ## Why a recipe is worth publishing at all
 
@@ -100,13 +100,19 @@ having, so those wait rather than ship diminished.
 
 The `marker` bundle binds the `mile201` runtime host and its modules to exact public commits (`marker/provider-pins.v1.json`; the overlay in `marker/` is generated from it by `tools/bind_marker.py`). The Python side is locked as well, so a fresh machine needs public sources only:
 
-- `marker/python-lock.txt` is a hash-locked requirements file, generated with `uv` from `marker/python-lock.in`. It pins the runtime dependencies of `mile201` and the 14 marker modules (FastAPI, Uvicorn, Pydantic, httpx, cryptography and what they need) and the build backends the modules build with (`setuptools`, `wheel`, `hatchling`): 29 packages, every published file hash of each version. The same file serves Windows, macOS and Linux. It is made for Python 3.12; its first line says so, and the installer refuses another minor version.
-- The installer binds the file by its SHA-256. After `up --apply` has placed the modules, create the workspace environment:
+- `marker/python-lock.txt` is a hash-locked requirements file, generated with `uv` from `marker/python-lock.in`. It pins the runtime dependencies of the 14 source modules (the `mile201` host plus 13 additional modules), including FastAPI, Uvicorn, Pydantic, httpx and cryptography and the build backends the modules build with (`setuptools`, `wheel`, `hatchling`): 29 packages, every published file hash of each version. The same file serves Windows, macOS and Linux. It is made for Python 3.12; its first line says so, and the installer refuses another minor version.
+- The GUI is a separate release archive. Use the installer's [quickstart](https://github.com/open201miles/201miles-adaptive-installer#quickstart--usage)
+  to obtain its matching recipe and skills registry, inspect `plan` and place the
+  components with `up --apply`. The installer pins a specific recipe commit.
+  Run the following in the installer checkout with the bundles checkout at
+  `../bundles` and the workspace at `../mile201-workspace`. Check the expected
+  digest against that release before applying. Pair only the intended local device.
 
 ```bash
-python -c "import hashlib; print(hashlib.sha256(open('marker/python-lock.txt','rb').read()).hexdigest())"
-# 5c5dfaf0799678f1c58bf44229c1219fdf5ee0daa38f358e7e3343ff9ffaf167
-python ocean.py env --workspace <workspace> --lock marker/python-lock.txt --lock-sha256 <sha256> --apply
+python ocean.py env --workspace ../mile201-workspace --lock ../bundles/marker/python-lock.txt \
+  --lock-sha256 5c5dfaf0799678f1c58bf44229c1219fdf5ee0daa38f358e7e3343ff9ffaf167 --apply
+python ocean.py start --workspace ../mile201-workspace
+python ocean.py pair --workspace ../mile201-workspace
 ```
 
 `env --apply` installs the locked packages with `--require-hashes --only-binary=:all:` (the one step that downloads wheels) and builds the 14 modules from their placed sources against the locked backends, without dependencies or an index. The file needs LF line endings; `.gitattributes` keeps them in a Windows checkout, and a different hash is refused.
@@ -126,36 +132,28 @@ To move a pin or a dependency: edit `marker/python-lock.in` or the pins, regener
 | `class` | `platform`, `domain` and `hosted-private` are functional; `choice` is a selection register; `synthetic` expands to its members |
 | `content_hash` | over the manifest without the field itself, so it can be verified in place |
 
-## Composition lifecycle & runtime execution
-
-A bundle manifest is executed by an agent runtime (such as the `201miles-adaptive-installer` or an agent CLI) through a deterministic, four-stage composition process:
+## From the marker recipe to a running workspace
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Developer as Developer / Agent CLI
-    participant Catalog as Manifest Catalog
-    participant Manifest as Bundle Manifest
-    participant Graph as Capability Resolver
-    participant Runtime as Agent Runtime (adaptive installer)
-
-    Developer ->> Catalog: Request bundle (e.g. ellmos-working-memory-bundle)
-    Catalog -->> Developer: Return manifest reference and schema (v1)
-    Developer ->> Manifest: Load JSON manifest and verify content_hash
-    Manifest -->> Developer: Component definitions, roles, and choice groups
-    Developer ->> Graph: Build capability graph (provides / consumes)
-    Graph ->> Graph: Match required capabilities and resolve choice groups
-    Graph -->> Runtime: Composition graph ready
-    Runtime ->> Runtime: Instantiate modules, skills, and access surfaces
-    Runtime -->> Developer: Working agent unit initialized
+    actor Operator
+    participant Installer as 201miles-adaptive-installer
+    participant Recipe as marker
+    participant Workspace
+    Operator ->> Installer: plan
+    Installer ->> Recipe: Check source pins and bindings
+    Installer -->> Operator: Report selected sources and blockers
+    Operator ->> Installer: up --apply
+    Installer ->> Workspace: Place verified modules and GUI
+    Operator ->> Installer: env --apply
+    Installer ->> Workspace: Prepare Python environment
+    Operator ->> Installer: start
+    Workspace -->> Operator: Local service status
 ```
 
-### Execution phases
-
-1. **Discovery & Verification**: The caller queries `manifests/bundles.catalog.v1.json`, retrieves the target bundle manifest, and validates its cryptographic `content_hash` against the declared schema specifications (`ellmos.bundle.v1`).
-2. **Capability Graph Construction**: The resolver maps all component entries (`modules`, `skills`, `access surfaces`, `software apps`) and builds a directed acyclic graph of `provides` and `consumes` dependencies.
-3. **Choice & Constraint Resolution**: Where `choice_groups` exist, the resolver selects the best-fitting concrete component according to environment constraints and available host permissions.
-4. **Runtime Activation**: The caller or consuming runtime (`201miles-adaptive-installer`) instantiates the resolved components in topological order, binding APIs and user surfaces to form a cohesive agent swarm.
+Check the installed workspace with `python ocean.py status --workspace ../mile201-workspace`.
+Verify the reported components and the GUI in a paired session. A catalog entry
+alone establishes neither installation nor access to a capability.
 
 ## Status: the traffic light
 
@@ -256,7 +254,7 @@ released projection and grants no authority to publish further recipes.
 
 ## Banners and pages
 
-**Status: the series is complete.** All 14 series bundles have a banner, a page in German and a
+**Status: the series is complete.** All 15 bundles have a banner, a page in German and a
 self-contained local preview. The design was ratified on the pilot
 (`ellmos-daily-life-bundle`) and is frozen since: palettes, template and generator do not move
 any more, the series only adds scenes and polishes over the catalogue.
@@ -332,6 +330,6 @@ no network references.
 
 MIT, chosen by the owner on 2026-08-08 and committed as [`LICENSE`](LICENSE). It covers
 everything in this repository — manifests, contracts, documentation and tools alike; there is no
-third-party code here to license separately, since both scripts under `tools/` use only the Python
+third-party code here to license separately, since the scripts under `tools/` use only the Python
 standard library. That settles the licence part of the publication check; its law and privacy
 parts stay open, per wave.
