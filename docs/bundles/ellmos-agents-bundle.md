@@ -69,4 +69,4 @@ Das Manifest wird **nicht hier gepflegt**, sondern aus der privaten Kompositions
 
 ---
 
-*Teil der Banner- und Seitenserie über alle 14 Bundles — [Übersicht](README.md). Bildsprache und Regeln der Serie: [`assets/design/README.md`](../../assets/design/README.md).*
+*Teil der Banner- und Seitenserie über die Bundles — [Übersicht](README.md). Bildsprache und Regeln der Serie: [`assets/design/README.md`](../../assets/design/README.md).*

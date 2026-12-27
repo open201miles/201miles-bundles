@@ -1,0 +1,3 @@
+# Desktop with optional role control.
+-r python-roles.in
+-r python-desktop.in

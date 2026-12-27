@@ -1,4 +1,4 @@
-# Runtime dependencies of mile201 and the 14 marker modules
+# Runtime dependencies of the 14 marker source modules, including mile201
 fastapi>=0.115,<1
 uvicorn>=0.30,<1
 pydantic>=2.0,<3

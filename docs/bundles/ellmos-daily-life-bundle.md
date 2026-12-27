@@ -94,5 +94,4 @@ projiziert (`tools/export_from_source.py`). Der Banner dagegen entsteht in diese
 ---
 
 *Diese Seite war der Pilot der Banner- und Seitenserie. Layout, Palette und Bildsprache wurden
-am 2026-08-08 abgenommen und sind seitdem eingefroren; die übrigen zwölf Bundles sind danach
-gefolgt — [Übersicht über alle 13](README.md).*
+am 2026-08-08 abgenommen und sind seitdem eingefroren. [Alle Bundles im Überblick](README.md).*
