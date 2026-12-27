@@ -165,7 +165,7 @@
       "visibility": "public",
       "status": "registered",
       "class": "platform",
-      "content_hash": "19c2c4998aee54adf1153c5b94ca77a2c39e3fc05777dedadcc1ee8aa943a393",
+      "content_hash": "88c919cbc18d1d33b721a1ae66b955231ab64f8ccd2963e79f2b2250fa273aeb",
       "pillar": "control"
     }
   ],
@@ -196,7 +196,7 @@
     ],
     "synthetic_meaning": "A bundle whose members are bundles. It is not a deployment unit of its own: deployment resolution expands it to its members and continues to count functional classes."
   },
-  "content_hash": "ec3e9ad5a1066fc3ee0a8daf34811c186df0d1ee3c922e455e317992e2ee5668",
+  "content_hash": "c7072410db933284f2c9bf8fbc9ed1c18578237216adf29984b1785c5a7176b8",
   "pillars": {
     "values": [
       "memory",

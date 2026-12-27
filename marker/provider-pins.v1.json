@@ -11,10 +11,10 @@
     "marker_skill_references": 1
   },
   "gui_release": {
-    "tag": "v0.2.49",
-    "source_commit": "201e5b2d9a32abeee1ad7cee2b5bdc59ffe6bd05",
-    "archive_sha256": "0693a4ee052e176907e9de9ceafeb118fc8195eb74ea209384674eef8fea22d5",
-    "dist_manifest_sha256": "5eba92471c234a3bb29329020a217ac40e2dd1085e573c2d445187a4d72292d4"
+    "tag": "v0.2.50",
+    "source_commit": "1d583a75e875b1802bc7418380a367ee3056a533",
+    "archive_sha256": "a666e0ed81edc142cb1c385a413fbff1ae17dbd190341fee0aded34037d82046",
+    "dist_manifest_sha256": "b36b18e3f1622cd6535803c0f1d91c316beb25d1714fcfe2773b512a3c2e8ea9"
   },
   "providers": [
     {
@@ -88,15 +88,15 @@
     {
       "id": "ellmos-system-gui",
       "repository": "https://github.com/open201miles/201miles-universal-gui",
-      "commit": "201e5b2d9a32abeee1ad7cee2b5bdc59ffe6bd05",
+      "commit": "1d583a75e875b1802bc7418380a367ee3056a533",
       "scope": "public-commit",
       "required_capability": "gui.static.distribution",
       "manifest_path": "ellmos-module.v2.json",
-      "manifest_sha256": "a21acc5e679375c0376a89e5d70c27e9ce6f5df96eab7715583407ff0a6cf002",
+      "manifest_sha256": "9f71743570f0a3507e843bafd639c7e6d5b838348bb34fd0e87f6bd6c1aed968",
       "manifest": {
         "schema": "ellmos.module.v2",
         "id": "ellmos-system-gui",
-        "version": "0.2.49",
+        "version": "0.2.50",
         "display_name": "ELLMOS System GUI",
         "category": "runtime",
         "kind": "ui",
@@ -830,7 +830,7 @@
     {
       "id": "connectors",
       "repository": "https://github.com/open201miles/connectors",
-      "commit": "e22dcc2f090b1f137540d6e3cb5617249c5e337d",
+      "commit": "a0af6fd080fe4e0f32119bf7568df77d4f863673",
       "scope": "public-commit",
       "required_capability": null,
       "manifest_path": "ellmos-module.v2.json",
@@ -1120,7 +1120,7 @@
     {
       "id": "llm-note",
       "repository": "https://github.com/13upto200/llm-note",
-      "commit": "f0e0de3e511ff15f4d867d11aec89dbd9ea801c4",
+      "commit": "d2e31cd493c45804243f262b596c52f41b4b9d56",
       "scope": "public-commit",
       "required_capability": "notes.local",
       "manifest_path": "ellmos-module.v2.json",
