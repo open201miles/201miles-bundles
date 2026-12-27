@@ -1,0 +1,5 @@
+# Optional local role control. Include every runtime dependency of clutch-router 0.6.3.
+-r python-lock.in
+anthropic>=0.40.0
+google-genai>=1.0.0
+requests>=2.31.0

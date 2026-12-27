@@ -25,6 +25,10 @@
         "cli",
         "service"
       ],
+      "languages": [
+        "en",
+        "de"
+      ],
       "docs": {
         "entry": "README.md",
         "readme": "README.md",
@@ -54,18 +58,26 @@
         "repository": "https://github.com/open201miles/mile201"
       },
       "adapters": [],
-      "commit_sha": "3b27bd94ace09b20bd232e94237cecfeaac286b9"
+      "commit_sha": "5de2c019545cd32b7ee1483ec7682f2197f947e9"
     },
     {
       "schema": "ellmos.module.v2",
       "id": "ellmos-system-gui",
-      "version": "0.2.47",
+      "version": "0.2.49",
       "display_name": "ELLMOS System GUI",
       "category": "runtime",
       "kind": "ui",
       "status": "development",
       "visibility": "public",
       "description": "Static shared operator UI distribution. Backend adapters, auth, state and actions belong to the consumer.",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
       "provides": [
         "gui.static.distribution",
         "gui.same-origin.client"
@@ -95,7 +107,7 @@
         "path": ".",
         "repository": "https://github.com/open201miles/201miles-universal-gui"
       },
-      "commit_sha": "796a1a06a106ec4218c921bdaa25b775f95d5e31"
+      "commit_sha": "201e5b2d9a32abeee1ad7cee2b5bdc59ffe6bd05"
     },
     {
       "schema": "ellmos.module.v2",
@@ -107,6 +119,14 @@
       "status": "staging",
       "visibility": "public-candidate",
       "description": "Backend-agnostic chat runtime with isolated sessions, model adapters, bounded tool execution, and a host-driven inference queue policy.",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
       "package": "201miles-chat",
       "entrypoints": {},
       "provides": [
@@ -139,7 +159,7 @@
         "path": ".",
         "repository": "https://github.com/open201miles/201miles-chat"
       },
-      "commit_sha": "bf23c11617fba5a2af2ccae9625afef7d21769c1"
+      "commit_sha": "9ec1cdb021900d76116c285f3085b26bbc9eb6ab"
     },
     {
       "schema": "ellmos.module.v2",
@@ -151,6 +171,14 @@
       "status": "active",
       "visibility": "public",
       "description": "Eigenständiger Zeitgeber, Lease-/Claim-Manager und Run-Recorder für ellmos-Stacks mit BACH-Consumer- und Executor-Adaptern.",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
       "package": "ellmos-scheduler",
       "entrypoints": {
         "cli": "python -m ellmos_scheduler",
@@ -200,7 +228,7 @@
           "id": "bach"
         }
       ],
-      "commit_sha": "db640590c29d1d702e6235e7febbff6988b1c106"
+      "commit_sha": "f5d21814f04c0e2945ad4ee24b549baf1a52c11e"
     },
     {
       "schema": "ellmos.module.v2",
@@ -227,6 +255,10 @@
       "conflicts": [],
       "surfaces": [
         "library"
+      ],
+      "languages": [
+        "en",
+        "de"
       ],
       "docs": {
         "entry": "README.md",
@@ -257,7 +289,7 @@
         "repository": "https://github.com/open201miles/assistant-core"
       },
       "adapters": [],
-      "commit_sha": "3c44d2fc484cf3a064abec5985a0933d4379b113"
+      "commit_sha": "df7514676aad95cbb0c1cd5e5a85da1bccde4f75"
     },
     {
       "schema": "ellmos.module.v2",
@@ -272,6 +304,14 @@
       "kind": "library",
       "status": "active",
       "visibility": "public",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
       "provides": [
         "tasks.default",
         "tasks.workflow",
@@ -382,7 +422,7 @@
           "starter": "taskplan/starters/posix/pingpong.sh"
         }
       ],
-      "commit_sha": "6ed375c20d79a714f09a092ab327da322eb46b03"
+      "commit_sha": "692d426ccdb9452660ac57b281e1221e5b0604dc"
     },
     {
       "schema": "ellmos.module.v2",
@@ -397,6 +437,37 @@
       "kind": "library",
       "status": "active",
       "visibility": "public",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr",
+        "pt",
+        "ru",
+        "zh",
+        "ja",
+        "ar",
+        "hi",
+        "bn"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md",
+        "changelog": "CHANGELOG.md",
+        "languages": [
+          "de",
+          "en",
+          "es",
+          "fr",
+          "pt",
+          "ru",
+          "zh",
+          "ja",
+          "ar",
+          "hi",
+          "bn"
+        ]
+      },
       "provides": [
         "memory.curated",
         "memory.facade"
@@ -429,7 +500,7 @@
         "repository": "https://github.com/open201miles/usmc"
       },
       "adapters": [],
-      "commit_sha": "78dcdd9a652ad39fcde60c483d9fae93908fe873"
+      "commit_sha": "91ae412e6792b2a27763ca56025247b9045aeb86"
     },
     {
       "schema": "ellmos.module.v2",
@@ -439,6 +510,14 @@
       "kind": "service",
       "status": "active",
       "visibility": "public",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
       "provides": [
         "memory.organic",
         "knowledge.index",
@@ -476,7 +555,7 @@
         "repository": "https://github.com/open201miles/gardener"
       },
       "adapters": [],
-      "commit_sha": "70f2cc075ab0b64b01d2224760a6e4476a0b58da"
+      "commit_sha": "63f4142f4740470a646f1c3cd76b48095fbef19f"
     },
     {
       "schema": "ellmos.module.v2",
@@ -487,6 +566,19 @@
       "kind": "library",
       "status": "active",
       "visibility": "public",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md",
+        "changelog": "CHANGELOG.md",
+        "languages": [
+          "de",
+          "en"
+        ]
+      },
       "provides": [
         "policy.registry",
         "policy.resolve",
@@ -569,7 +661,7 @@
           "id": "policy-registry"
         }
       ],
-      "commit_sha": "a1e9e68855c23f9ad485b22b8dab05bad5f08609"
+      "commit_sha": "d381a07db8d2313a8b4d8df04104c774d11e8fac"
     },
     {
       "schema": "ellmos.module.v2",
@@ -585,6 +677,18 @@
       "version": "1.11.0",
       "status": "active",
       "visibility": "public",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "ja",
+        "ru",
+        "zh"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
       "provides": [
         "control.locks",
         "control.permissions",
@@ -624,7 +728,7 @@
         "repository": "https://github.com/open201miles/lock-master"
       },
       "adapters": [],
-      "commit_sha": "bde34de476836b4cfa1522ff464b0638d231b6f6"
+      "commit_sha": "a0ef858e9a157daed16447c2621ec0bcc4b38ada"
     },
     {
       "schema": "ellmos.module.v2",
@@ -639,6 +743,18 @@
       "kind": "library",
       "status": "active",
       "visibility": "public",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "ja",
+        "ru",
+        "zh"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
       "provides": [
         "connector.messaging",
         "connector.webhook"
@@ -673,7 +789,7 @@
         "repository": "https://github.com/open201miles/connectors"
       },
       "adapters": [],
-      "commit_sha": "22872fb7d51785034e81c27a4fd19d504713f3b2"
+      "commit_sha": "e22dcc2f090b1f137540d6e3cb5617249c5e337d"
     },
     {
       "schema": "ellmos.module.v2",
@@ -742,7 +858,7 @@
         "repository": "https://github.com/open201miles/201miles-resources"
       },
       "adapters": [],
-      "commit_sha": "f1ae3b1f26d302ea4c242f74b66fa2bc8d188ee7"
+      "commit_sha": "4ed8e4183dd2728ef1d38a0ec64a7f77c26209a5"
     },
     {
       "schema": "ellmos.module.v2",
@@ -774,6 +890,10 @@
         "library",
         "cli"
       ],
+      "languages": [
+        "en",
+        "de"
+      ],
       "docs": {
         "entry": "README.md",
         "readme": "README.md",
@@ -803,7 +923,7 @@
         "repository": "https://github.com/open201miles/201miles-agent-bridge"
       },
       "adapters": [],
-      "commit_sha": "03b7b8833d95a8de564b96cb7cce8041a53f08fa"
+      "commit_sha": "349294f68f4233733d96091ca004c984d2512f6e"
     },
     {
       "schema": "ellmos.module.v2",
@@ -815,6 +935,14 @@
       "status": "development",
       "visibility": "public",
       "description": "Dual-loop live speech and visual companion engine for BACH and Open Ocean: fast reflex turn-taking plus streaming model replies driven by talk_control directives.",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
       "package": "ellmos-talk",
       "entrypoints": {
         "python": "ellmos_talk.engine",
@@ -858,7 +986,7 @@
         "repository": "https://github.com/open201miles/201miles-talk"
       },
       "adapters": [],
-      "commit_sha": "87f8bf2decf7c2a614eee07a22c4161de9d64227"
+      "commit_sha": "bf7c89c21432cf4165ec93a4c756e1ccdee945a1"
     },
     {
       "schema": "ellmos.module.v2",
@@ -870,6 +998,18 @@
       "kind": "library",
       "status": "released",
       "visibility": "public",
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "ja",
+        "ru",
+        "zh"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
       "provides": [
         "notes.local",
         "notes.notebook"
@@ -910,7 +1050,167 @@
         "repository": "https://github.com/13upto200/llm-note"
       },
       "adapters": [],
-      "commit_sha": "641654d378c58c8c492b1da982f4de1901f5159e"
+      "commit_sha": "f0e0de3e511ff15f4d867d11aec89dbd9ea801c4"
+    },
+    {
+      "schema": "ellmos.module.v2",
+      "id": "ellmos-tray",
+      "display_name": "mile201 Tray",
+      "version": "0.1.3",
+      "category": "runtime",
+      "kind": "ui",
+      "status": "active",
+      "visibility": "public",
+      "description": "Desktop tray for paired mile201 hosts over IPv4 or IPv6 loopback, with separate legacy BACH controls.",
+      "package": "ellmos-tray",
+      "languages": [
+        "en",
+        "de"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md"
+      },
+      "entrypoints": {
+        "cli": "ellmos-tray = ellmos_tray.__main__:main"
+      },
+      "provides": [
+        "system-tray",
+        "quick-chat-launcher",
+        "prompt-board-client"
+      ],
+      "requires": [],
+      "optional": [
+        "chat.runtime",
+        "control-api"
+      ],
+      "conflicts": [],
+      "surfaces": [
+        "ui",
+        "cli",
+        "library"
+      ],
+      "state": {
+        "ownership": "external",
+        "location": "user-home"
+      },
+      "boundaries": {
+        "network": "optional",
+        "data": "user-local",
+        "platforms": [
+          "windows",
+          "macos",
+          "linux"
+        ]
+      },
+      "source_of_truth": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/201miles-tray"
+      },
+      "adapters": [],
+      "commit_sha": "c5341be80b4e91c126179066040348d880572632"
+    },
+    {
+      "schema": "ellmos.module.v2",
+      "id": "agents-heart",
+      "display_name": "agents-heart",
+      "version": "0.2.0",
+      "category": "control",
+      "kind": "library",
+      "status": "active",
+      "visibility": "public",
+      "description": "Kanonische Worker-Rollenverträge, Assignment-Autorisierung und Profil-Lifecycle für BACH und Ocean.",
+      "entrypoints": {
+        "library": "agents_heart"
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "docs": {
+        "readme": "README.md",
+        "doc_de": "README_de.md",
+        "changelog": "CHANGELOG.md"
+      },
+      "provides": [
+        "control.agents.role-contracts",
+        "control.agents.assignment-auth",
+        "control.agents.profile-lifecycle"
+      ],
+      "requires": [],
+      "optional": [],
+      "conflicts": [],
+      "surfaces": [
+        "library"
+      ],
+      "ui": {
+        "agent_only": true
+      },
+      "state": {
+        "ownership": "module",
+        "location": "user-home"
+      },
+      "boundaries": {
+        "network": "none",
+        "data": "user-local",
+        "platforms": [
+          "windows",
+          "macos",
+          "linux"
+        ]
+      },
+      "source_of_truth": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/agents-heart"
+      },
+      "adapters": [],
+      "commit_sha": "1dd9e374f730bbe5c9054ad15a5f2947b9e03411"
+    },
+    {
+      "schema": "ellmos.module.v2",
+      "id": "clutch",
+      "display_name": "clutch",
+      "category": "orchestration",
+      "kind": "router",
+      "status": "active",
+      "visibility": "public",
+      "provides": [
+        "routing.default",
+        "routing.model",
+        "routing.pattern",
+        "swarm.patterns"
+      ],
+      "requires": [],
+      "optional": [
+        "runtime.model-provider"
+      ],
+      "conflicts": [],
+      "surfaces": [
+        "library",
+        "cli"
+      ],
+      "state": {
+        "ownership": "module",
+        "location": "user-home"
+      },
+      "boundaries": {
+        "network": "optional",
+        "data": "application-defined",
+        "platforms": [
+          "windows",
+          "macos",
+          "linux"
+        ]
+      },
+      "source_of_truth": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/clutch"
+      },
+      "adapters": [],
+      "commit_sha": "67c5b72fd2ea6d1e91e47f363d8ab9f951b9fd44"
     }
   ]
 }

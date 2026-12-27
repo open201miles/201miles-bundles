@@ -7,7 +7,8 @@
   "bundle_refs": [
     {
       "ref": "marker",
-      "content_hash": "c885d4e90d1306a9fcadfc34021b5f36e57ab8a07a940eebc8d1e825173e3783"
+      "content_hash": "19c2c4998aee54adf1153c5b94ca77a2c39e3fc05777dedadcc1ee8aa943a393",
+      "profile": "server"
     }
   ]
 }

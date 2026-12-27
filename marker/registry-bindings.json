@@ -7,8 +7,8 @@
     },
     "crosswalk:skills": {
       "uri": "repo://marker/skills-crosswalk.json",
-      "sha256": "5875bafd3c61f4bbdbd0dbd8f7ce1e26870e1d03289ada235f6aeaf7f8b6265e"
+      "sha256": "934eb12a5a358d64c938133fb66b2bda609a5dcb8cc0cedbdf0f72afc66fbda6"
     }
   },
-  "content_hash": "422c701e33805729a191399b248df8e5f62d4a76a3e4edc84501e1ce10cd5217"
+  "content_hash": "752049d2f806e3aad63fd0ac9ae611b7312ec9534386c299bfeb6302724b0baf"
 }

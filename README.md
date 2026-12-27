@@ -89,8 +89,10 @@ combines its capability bundles with exactly one host.
 | Bundle | Class | Pillar | Components | What it carries |
 |---|---|---|---|---|
 | `ocean-local-bach-host` | platform | control | 3 | the mile200 runtime (formerly BACH) and the shared operator GUI it serves |
+| [`marker`](docs/bundles/marker.md) | platform | control | 19 | mile201 host, shared GUI, optional tray, role control and PingPong template |
 
-67 component slots in total. `manifests/bundles.catalog.v1.json` is the index.
+The catalog lists 86 component slots across all bundles. A slot can refer to a module used in several bundles.
+See `manifests/bundles.catalog.v1.json` for the index.
 
 **What is deliberately absent:** bundles whose components are not all public yet. A recipe with
 its alternatives trimmed away to make it publishable loses the very seed that made it worth
@@ -103,7 +105,7 @@ The `marker` bundle binds the `mile201` runtime host and its modules to exact pu
 - `marker/python-lock.txt` is a hash-locked requirements file, generated with `uv` from `marker/python-lock.in`. It pins the runtime dependencies of the 14 source modules (the `mile201` host plus 13 additional modules), including FastAPI, Uvicorn, Pydantic, httpx and cryptography and the build backends the modules build with (`setuptools`, `wheel`, `hatchling`): 29 packages, every published file hash of each version. The same file serves Windows, macOS and Linux. It is made for Python 3.12; its first line says so, and the installer refuses another minor version.
 - The GUI is a separate release archive. Use the installer's [quickstart](https://github.com/open201miles/201miles-adaptive-installer#quickstart--usage)
   to obtain its matching recipe and skills registry, inspect `plan` and place the
-  components with `up --apply`. The installer pins a specific recipe commit.
+  components with `up --apply --place-only` before building the Python environment. The installer pins a specific recipe commit.
   Run the following in the installer checkout with the bundles checkout at
   `../bundles` and the workspace at `../mile201-workspace`. Check the expected
   digest against that release before applying. Pair only the intended local device.
@@ -118,6 +120,29 @@ python ocean.py pair --workspace ../mile201-workspace
 `env --apply` installs the locked packages with `--require-hashes --only-binary=:all:` (the one step that downloads wheels) and builds the 14 modules from their placed sources against the locked backends, without dependencies or an index. The file needs LF line endings; `.gitattributes` keeps them in a Windows checkout, and a different hash is refused.
 
 To move a pin or a dependency: edit `marker/python-lock.in` or the pins, regenerate with `uv pip compile --generate-hashes --python-version 3.12 --no-header --no-annotate marker/python-lock.in` (the output is the same for `--python-platform x86_64-pc-windows-msvc`, `aarch64-apple-darwin` and `x86_64-unknown-linux-gnu`), keep the three comment lines at the top of the lock, and update the SHA-256 here and in `README_de.md`. `tests/test_python_lock.py` fails until both agree.
+
+**Desktop profile.** The server keeps 14 source modules. The desktop profile adds the tray for
+15 source modules and the same GUI archive. Select `marker/system.desktop.v1.json` for both
+`plan` and `up` and use the [matching desktop lock](docs/bundles/marker.md) for `env`.
+Verify its SHA-256 against `marker/source-provenance.json` at the pinned bundle commit.
+Start the tray separately in the local desktop session using the
+[installer instructions](https://github.com/open201miles/201miles-adaptive-installer/blob/main/docs/desktop-tray.md).
+No tray or login item starts with the service.
+
+**Local role control.** Choose `marker/system.roles.v1.json` with `marker/python-roles.txt`
+for 16 source modules, including agents-heart and clutch. Choose `marker/system.full.v1.json`
+with the platform-specific full lock for 17 source modules including the tray. All profiles
+use the same GUI archive. Enable role dispatch separately for the intended workspace.
+See [profile selection](docs/bundles/marker.md) for the operator settings.
+
+**Optional PingPong template.** Use `marker/system.roles-pingpong.v1.json` with
+`marker/python-roles.txt` to add one template to the roles profile. Supply
+`--skills-registry` from the exact standalone Git checkout of the skills repository.
+The installer needs its GUI extra for YAML support. Only the two Markdown files
+are installed. No scripts run and no tool rights are granted. All other profiles,
+including full, omit this skill. Preview changes with `python ocean.py update` before
+confirming a new selection or revision with `--skill-selection pingpong`, or
+removal with `--skill-selection none`.
 
 ## How to read a manifest
 

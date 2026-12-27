@@ -67,6 +67,13 @@ which components form a working mile201 deployment
 
 The catalog contains 15 bundles. The marker composition includes 14 source modules
 (the mile201 host and 13 additional modules) and a separate GUI release archive.
+Choose marker/system.desktop.v1.json and a matching desktop lock for 15 source modules
+including the optional tray. Details in docs/bundles/marker.md.
+Use marker/system.roles.v1.json and marker/python-roles.txt for 16 source modules.
+Use marker/system.full.v1.json with the matching full lock for 17 source modules.
+Only marker/system.roles-pingpong.v1.json adds a PingPong role template with the roles lock.
+This needs the pinned standalone skills checkout. The template supplies no scripts or rights.
+Role control requires a separate workspace opt-in. The host chooses only local models.
 Follow the quickstart in https://github.com/open201miles/201miles-adaptive-installer
 with the exact bundle and registry revisions expected by that installer.
 A catalog entry alone does not install or activate a module. The private source

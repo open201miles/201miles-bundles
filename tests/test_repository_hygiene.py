@@ -182,17 +182,43 @@ def test_marker_help_matches_the_catalog_and_uses_the_installer_checkout() -> No
     catalog = json.loads(read("manifests/bundles.catalog.v1.json"))
     sources = json.loads(read("marker/component-bindings.json"))["bindings"]
     pins = json.loads(read("marker/provider-pins.v1.json"))
-    assert "module:mile201" in sources
+    assert {"module:mile201", "module:ellmos-tray"} <= sources.keys()
+    recipe = json.loads(read("manifests/bundles/marker/bundle.v1.json"))
+    excluded = set(recipe["profiles"][recipe["default_profile"]]["exclude"])
+    assert excluded == {"module:ellmos-tray", "module:agents-heart", "module:clutch", "skill:pingpong"}
+    server = set(sources) - excluded
     assert {row["id"] for row in pins["providers"]} == {v["catalog_id"] for v in sources.values()} | {"ellmos-system-gui"}
     for file, term in (("README.md", "source modules"), ("README_de.md", "Quellmodule"), ("llms.txt", "source modules")):
         body = read(file)
         assert f"{len(catalog['bundles'])} bundles" in body.lower(), file
+        assert f"{len(server)} {term}" in body, file
         assert f"{len(sources)} {term}" in body, file
+        for profile in ("desktop", "roles", "full", "roles-pingpong"):
+            assert f"marker/system.{profile}.v1.json" in body, file
+        assert "marker/python-roles.txt" in body, file
         assert "201miles-adaptive-installer" in body
         assert "marker/provider-pins.v1.json" in body
         if file.endswith(".md"):
             assert "python ocean.py env --workspace ../mile201-workspace --lock ../bundles/marker/python-lock.txt" in body
             assert "python ocean.py start --workspace ../mile201-workspace" in body
+
+
+def test_public_bundle_list_and_help_cover_every_manifest() -> None:
+    catalog = json.loads((REPO_ROOT / "manifests/bundles.catalog.v1.json").read_bytes())
+    index = (REPO_ROOT / "docs/bundles/README.md").read_text(encoding="utf-8")
+    slots = 0
+    for bundle in catalog["bundles"]:
+        name = bundle["id"]
+        slots += len(json.loads((REPO_ROOT / bundle["path"]).read_bytes())["components"])
+        assert f"({name}.md)" in index
+        page = (REPO_ROOT / f"docs/bundles/{name}.md").read_text(encoding="utf-8")
+        assert f"assets/banners/{name}.svg" in page
+        assert "alle 14 Bundles" not in page
+    assert f"Alle **{len(catalog['bundles'])}** Bundles" in index
+    for name in ("README.md", "README_de.md", "docs/bundles/README.md"):
+        body = (REPO_ROOT / name).read_text(encoding="utf-8")
+        assert f"{slots} " in body
+        assert "marker.md)" in body
 
 
 def test_changelog_structure() -> None:

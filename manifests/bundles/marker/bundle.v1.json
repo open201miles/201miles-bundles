@@ -44,7 +44,7 @@
       "type": "module",
       "ref": {
         "ref": "module:ellmos-system-gui",
-        "version": "0.2.47"
+        "version": "0.2.49"
       },
       "role": "shared-operator-gui-distribution",
       "requirement": "required",
@@ -88,7 +88,7 @@
       "type": "module",
       "ref": {
         "ref": "module:task-master",
-        "version": "f9ab4ee18ae46c11e4b6a1404b53309342b0731f"
+        "version": "692d426ccdb9452660ac57b281e1221e5b0604dc"
       },
       "role": "task-selection",
       "requirement": "required",
@@ -99,7 +99,7 @@
       "type": "module",
       "ref": {
         "ref": "module:USMC",
-        "version": "1eafc88d2fd52e5fd6be0de7cc1afaa9ababf4e4"
+        "version": "91ae412e6792b2a27763ca56025247b9045aeb86"
       },
       "role": "curated-memory",
       "requirement": "required",
@@ -110,7 +110,7 @@
       "type": "module",
       "ref": {
         "ref": "module:GARDENER",
-        "version": "70f2cc075ab0b64b01d2224760a6e4476a0b58da"
+        "version": "63f4142f4740470a646f1c3cd76b48095fbef19f"
       },
       "role": "organic-memory",
       "requirement": "required",
@@ -143,7 +143,7 @@
       "type": "module",
       "ref": {
         "ref": "module:connectors",
-        "version": "22872fb7d51785034e81c27a4fd19d504713f3b2"
+        "version": "e22dcc2f090b1f137540d6e3cb5617249c5e337d"
       },
       "role": "connectors",
       "requirement": "required",
@@ -193,19 +193,104 @@
       "requirement": "optional",
       "provides": [],
       "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:ellmos-tray",
+        "version": "0.1.3"
+      },
+      "role": "desktop-tray",
+      "requirement": "optional",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:agents-heart",
+        "version": "0.2.0"
+      },
+      "role": "agent-role-control",
+      "requirement": "optional",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:clutch",
+        "version": "67c5b72fd2ea6d1e91e47f363d8ab9f951b9fd44"
+      },
+      "role": "model-selection",
+      "requirement": "optional",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "skill",
+      "ref": {
+        "ref": "skill:pingpong",
+        "version": "1.1.0"
+      },
+      "role": "agent-template",
+      "requirement": "optional",
+      "provides": [],
+      "consumes": []
     }
   ],
   "composition_notes": {
     "source_binding": "Resolve this draft with its pinned module catalog, component bindings and shared GUI archive.",
-    "publication": "Local candidate. Some provider commits still require public release.",
-    "voice": "Talk is an optional voice companion. Its optional voice.io provider is outside this recipe."
+    "publication": "Provider pins use public commits. Always use the matching installer and GUI release.",
+    "voice": "Talk is an optional voice companion. Its optional voice.io provider is outside this recipe.",
+    "desktop": "The server omits the tray. The optional desktop profile adds its sources without starting the tray.",
+    "roles": "The roles profile adds the assignment controller and model selector. Installation alone does not enable them.",
+    "full": "The full profile combines optional desktop and role sources. It grants no permissions.",
+    "roles-pingpong": "Adds the optional PingPong role template to the roles profile. It does not install scripts or grant permissions."
   },
   "profiles": {
     "full": {
       "include": [],
-      "exclude": [],
+      "exclude": [
+        "skill:pingpong"
+      ],
+      "overrides": {}
+    },
+    "server": {
+      "include": [],
+      "exclude": [
+        "module:ellmos-tray",
+        "module:agents-heart",
+        "module:clutch",
+        "skill:pingpong"
+      ],
+      "overrides": {}
+    },
+    "desktop": {
+      "include": [],
+      "exclude": [
+        "module:agents-heart",
+        "module:clutch",
+        "skill:pingpong"
+      ],
+      "overrides": {}
+    },
+    "roles": {
+      "include": [],
+      "exclude": [
+        "module:ellmos-tray",
+        "skill:pingpong"
+      ],
+      "overrides": {}
+    },
+    "roles-pingpong": {
+      "include": [],
+      "exclude": [
+        "module:ellmos-tray"
+      ],
       "overrides": {}
     }
   },
-  "content_hash": "c885d4e90d1306a9fcadfc34021b5f36e57ab8a07a940eebc8d1e825173e3783"
+  "default_profile": "server",
+  "content_hash": "19c2c4998aee54adf1153c5b94ca77a2c39e3fc05777dedadcc1ee8aa943a393"
 }

@@ -91,8 +91,10 @@ verbindet ihre Fähigkeits-Bundles mit genau einem Host.
 | Bundle | Klasse | Säule | Komponenten | Was es trägt |
 |---|---|---|---|---|
 | `ocean-local-bach-host` | platform | control | 3 | die mile200-Laufzeit (früher BACH) und die gemeinsame Bedienoberfläche, die sie ausliefert |
+| [`marker`](docs/bundles/marker.md) | platform | control | 19 | mile201-Host, gemeinsame GUI, optionales Tray, Rollensteuerung und PingPong-Vorlage |
 
-Zusammen 67 Komponenten-Belegungen. `manifests/bundles.catalog.v1.json` ist das Register.
+Der Katalog enthält 86 Komponentenplätze. Ein Modul kann in mehreren Bundles vorkommen.
+Das Register steht in `manifests/bundles.catalog.v1.json`.
 
 **Was bewusst fehlt:** Bundles, deren Komponenten noch nicht alle öffentlich sind. Ein Rezept, dem
 man die Alternativen wegkürzt, damit es publizierbar wird, verliert genau den Seed, der es
@@ -106,7 +108,8 @@ Das Bundle `marker` bindet den Laufzeit-Host `mile201` und seine Module an exakt
 - Die Oberfläche kommt aus einem separaten Release-Archiv. Hole nach der
   [Anleitung des Installers](https://github.com/open201miles/201miles-adaptive-installer#quickstart--usage) das dazu passende Rezept
   und das Skill-Verzeichnis. Prüfe den Plan mit `plan` und richte die Komponenten
-  mit `up --apply` ein. Der Installer gibt den genauen Rezeptstand vor.
+  mit `up --apply --place-only` ein. Baue anschließend die Python-Umgebung auf.
+  Der Installer gibt den genauen Rezeptstand vor.
   Führe die folgenden Befehle im Verzeichnis des Installers aus. Das Rezept
   liegt hier unter `../bundles`, der Arbeitsbereich unter `../mile201-workspace`.
   Vergleiche den erwarteten Hash mit dem zugehörigen Release. Kopple nur das
@@ -122,6 +125,30 @@ python ocean.py pair --workspace ../mile201-workspace
 `env --apply` installiert die gesperrten Pakete mit `--require-hashes --only-binary=:all:` (der einzige Schritt, der Wheels herunterlädt) und baut die 14 Module aus ihren platzierten Quellen gegen die gesperrten Backends, ohne Abhängigkeiten und ohne Index. Die Datei braucht LF-Zeilenenden; `.gitattributes` erhält sie im Windows-Checkout, ein abweichender Hash wird abgewiesen.
 
 Einen Pin oder eine Abhängigkeit ändern: `marker/python-lock.in` oder die Pins anpassen, mit `uv pip compile --generate-hashes --python-version 3.12 --no-header --no-annotate marker/python-lock.in` neu erzeugen (die Ausgabe ist für `--python-platform x86_64-pc-windows-msvc`, `aarch64-apple-darwin` und `x86_64-unknown-linux-gnu` gleich), die drei Kommentarzeilen am Anfang der Lock-Datei beibehalten und den SHA-256 hier und in `README.md` nachziehen. `tests/test_python_lock.py` schlägt fehl, bis beide übereinstimmen.
+
+**Desktop-Profil.** Der Server behält seine 14 Quellmodule. Mit dem Tray umfasst das Desktop-Profil
+15 Quellmodule und dasselbe GUI-Archiv. Wähle für `plan` und `up` die Datei
+`marker/system.desktop.v1.json` und für `env` die [Paketliste deines Systems](docs/bundles/marker.md).
+Vergleiche die SHA-256-Prüfsumme mit `marker/source-provenance.json` im festgelegten Bundle-Stand.
+Starte das Tray separat in deiner lokalen Desktop-Sitzung nach der
+[Anleitung des Installers](https://github.com/open201miles/201miles-adaptive-installer/blob/main/docs/desktop-tray.md).
+Beim Dienststart öffnet sich kein Tray. Es wird kein Autostart eingerichtet.
+
+**Lokale Rollensteuerung.** Wähle `marker/system.roles.v1.json` mit `marker/python-roles.txt`
+für 16 Quellmodule einschließlich agents-heart und clutch. Wähle `marker/system.full.v1.json`
+mit der vollständigen Paketliste deines Systems für 17 Quellmodule einschließlich Tray.
+Alle Profile verwenden dasselbe GUI-Archiv. Aktiviere die Steuerung für den gewünschten
+Arbeitsordner gesondert. Die [Profilübersicht](docs/bundles/marker.md) beschreibt die Einstellungen.
+
+**Optionale PingPong-Vorlage.** Wähle `marker/system.roles-pingpong.v1.json`
+mit `marker/python-roles.txt`, um das Rollenprofil um eine Vorlage zu ergänzen.
+Gib bei `--skills-registry` die Datei aus einem eigenen Git-Klon des Skills-Repositorys
+am festgelegten Stand an. Das GUI-Extra des Installers stellt den YAML-Parser bereit.
+Der Installer übernimmt nur die beiden Markdown-Dateien. Die Vorlage führt keine
+Skripte aus und erteilt keine Werkzeugrechte. Alle anderen Profile einschließlich
+„Vollständig“ lassen sie aus. Prüfe vor einem Wechsel die Vorschau mit `python ocean.py update`.
+Bestätige die Aufnahme oder einen Versionswechsel mit `--skill-selection pingpong`
+und die Entfernung mit `--skill-selection none`.
 
 ## Wie man ein Manifest liest
 
