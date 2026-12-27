@@ -8,10 +8,10 @@
     "marker_skill_references": 1
   },
   "gui_release": {
-    "tag": "v0.2.49",
-    "source_commit": "201e5b2d9a32abeee1ad7cee2b5bdc59ffe6bd05",
-    "archive_sha256": "0693a4ee052e176907e9de9ceafeb118fc8195eb74ea209384674eef8fea22d5",
-    "dist_manifest_sha256": "5eba92471c234a3bb29329020a217ac40e2dd1085e573c2d445187a4d72292d4"
+    "tag": "v0.2.50",
+    "source_commit": "1d583a75e875b1802bc7418380a367ee3056a533",
+    "archive_sha256": "a666e0ed81edc142cb1c385a413fbff1ae17dbd190341fee0aded34037d82046",
+    "dist_manifest_sha256": "b36b18e3f1622cd6535803c0f1d91c316beb25d1714fcfe2773b512a3c2e8ea9"
   },
   "providers": [
     {
@@ -29,9 +29,9 @@
     {
       "id": "ellmos-system-gui",
       "repository": "https://github.com/open201miles/201miles-universal-gui",
-      "commit": "201e5b2d9a32abeee1ad7cee2b5bdc59ffe6bd05",
+      "commit": "1d583a75e875b1802bc7418380a367ee3056a533",
       "source_availability": "public-commit",
-      "provider_manifest_sha256": "a21acc5e679375c0376a89e5d70c27e9ce6f5df96eab7715583407ff0a6cf002",
+      "provider_manifest_sha256": "9f71743570f0a3507e843bafd639c7e6d5b838348bb34fd0e87f6bd6c1aed968",
       "provider_declared_source": {
         "type": "git-repository",
         "path": ".",
@@ -137,7 +137,7 @@
     {
       "id": "connectors",
       "repository": "https://github.com/open201miles/connectors",
-      "commit": "e22dcc2f090b1f137540d6e3cb5617249c5e337d",
+      "commit": "a0af6fd080fe4e0f32119bf7568df77d4f863673",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "d47f59ee74a71ab782fa6fee4c500f201f9cfd26a95ce35e59f0ee9ee1c93f6a",
       "provider_declared_source": {
@@ -185,7 +185,7 @@
     {
       "id": "llm-note",
       "repository": "https://github.com/13upto200/llm-note",
-      "commit": "f0e0de3e511ff15f4d867d11aec89dbd9ea801c4",
+      "commit": "d2e31cd493c45804243f262b596c52f41b4b9d56",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "6391d76e740ae8f354ca0cd8cdcf6419c4a2ae79758cef0c98851f83559e5641",
       "provider_declared_source": {
@@ -232,13 +232,13 @@
     }
   ],
   "inputs_sha256": {
-    "system.v1.json": "7bd56502a5aa9e668f9a15f440e842cc276cc3e5506d7bf3ba52caa6d55dc978",
-    "system.desktop.v1.json": "03771f5356c402281bcfcd60a51acfe2f5431b959be20b1efed8714f4442c595",
-    "system.roles.v1.json": "0ac303e05970ed07db2253a1ec60e63a844cad40f5f3f1e71cacbd480d3e073a",
-    "system.full.v1.json": "3532b8b31a0361db5567063a041719121b9409447f8bbb0e1f7e184bc775ef07",
-    "system.roles-pingpong.v1.json": "c55efc80b3b8636a9f7a833d87c833ea90faf21cd42cc4aee667310971a4c13b",
-    "modules.catalog.json": "177afdd62251819d8970c132d399319c9d826bc044c607ca338a1b6a3ac3af0a",
-    "component-bindings.json": "11897d4bc1ec8037ca6200e67ad95268d5dcbfa3da77403f36696ad4e158fdee",
+    "system.v1.json": "bc073ace210d7987f3b8faabc3389e9d9cb73319cb604066ed407fd1a485156e",
+    "system.desktop.v1.json": "0afe4e87e3c7e96ac64bd27982d92d7f9dd575376d4de954a8739d343ec9d97a",
+    "system.roles.v1.json": "77b4a4d86304abba6a0050c6a901b33b58e64807162f453eb97e10c173fbd007",
+    "system.full.v1.json": "5f76f2a8630d4d807ae0d2b3181e3d0916d72442b7426d6d8515cd29c423535c",
+    "system.roles-pingpong.v1.json": "9c935a147e1aa7c50672225714b6fb570b30ca71ee8ec4b9239cfbfcf5c6a859",
+    "modules.catalog.json": "c59549d36bf761615fa20e61755621ebc98bdbf3ea84e42433bd93eb9ccc71aa",
+    "component-bindings.json": "d100d6b3b3c59bbfbe05cf0f3048d28ab3714751e6c3aa0276beda74b38237a4",
     "python-lock.txt": "5c5dfaf0799678f1c58bf44229c1219fdf5ee0daa38f358e7e3343ff9ffaf167",
     "python-desktop-windows-x64.txt": "a89e63d4151081f87949af3e7a49e0be10d670bc23f86df7e6af3e769fef2213",
     "python-desktop-macos-arm64.txt": "9c26933e9e1a80543865888640d343c0f2af6b8da63916744551555b721b8245",

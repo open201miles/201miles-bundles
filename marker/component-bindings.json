@@ -110,7 +110,7 @@
       "component_type": "module",
       "catalog_id": "connectors",
       "repository": "https://github.com/open201miles/connectors",
-      "commit": "e22dcc2f090b1f137540d6e3cb5617249c5e337d",
+      "commit": "a0af6fd080fe4e0f32119bf7568df77d4f863673",
       "placement_id": "connectors",
       "required_provides": [
         "connector.messaging"
@@ -154,7 +154,7 @@
       "component_type": "module",
       "catalog_id": "llm-note",
       "repository": "https://github.com/13upto200/llm-note",
-      "commit": "f0e0de3e511ff15f4d867d11aec89dbd9ea801c4",
+      "commit": "d2e31cd493c45804243f262b596c52f41b4b9d56",
       "placement_id": "llm-note",
       "required_provides": [
         "notes.local"
@@ -195,5 +195,5 @@
       "provider_manifest": "ellmos-module.v2.json"
     }
   },
-  "content_hash": "85837286e75e02fa0843b366a003dce225abe7dc7916a35d5945b2e57650a1dc"
+  "content_hash": "826990b9e99bd2bf0d06229e26b0b38b1216d61e86b9c0f3627383c90cac4fc5"
 }

@@ -63,7 +63,7 @@
     {
       "schema": "ellmos.module.v2",
       "id": "ellmos-system-gui",
-      "version": "0.2.49",
+      "version": "0.2.50",
       "display_name": "ELLMOS System GUI",
       "category": "runtime",
       "kind": "ui",
@@ -107,7 +107,7 @@
         "path": ".",
         "repository": "https://github.com/open201miles/201miles-universal-gui"
       },
-      "commit_sha": "201e5b2d9a32abeee1ad7cee2b5bdc59ffe6bd05"
+      "commit_sha": "1d583a75e875b1802bc7418380a367ee3056a533"
     },
     {
       "schema": "ellmos.module.v2",
@@ -789,7 +789,7 @@
         "repository": "https://github.com/open201miles/connectors"
       },
       "adapters": [],
-      "commit_sha": "e22dcc2f090b1f137540d6e3cb5617249c5e337d"
+      "commit_sha": "a0af6fd080fe4e0f32119bf7568df77d4f863673"
     },
     {
       "schema": "ellmos.module.v2",
@@ -1050,7 +1050,7 @@
         "repository": "https://github.com/13upto200/llm-note"
       },
       "adapters": [],
-      "commit_sha": "f0e0de3e511ff15f4d867d11aec89dbd9ea801c4"
+      "commit_sha": "d2e31cd493c45804243f262b596c52f41b4b9d56"
     },
     {
       "schema": "ellmos.module.v2",
