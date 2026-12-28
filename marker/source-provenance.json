@@ -8,16 +8,16 @@
     "marker_skill_references": 1
   },
   "gui_release": {
-    "tag": "v0.2.50",
-    "source_commit": "1d583a75e875b1802bc7418380a367ee3056a533",
-    "archive_sha256": "a666e0ed81edc142cb1c385a413fbff1ae17dbd190341fee0aded34037d82046",
-    "dist_manifest_sha256": "b36b18e3f1622cd6535803c0f1d91c316beb25d1714fcfe2773b512a3c2e8ea9"
+    "tag": "v0.2.51",
+    "source_commit": "25f2cfe45e817ad17b5ec111d56b92132453a514",
+    "archive_sha256": "2907c99f475383beeb086ac203d5c690e59a5ca363f1a85affc18a6300cd6909",
+    "dist_manifest_sha256": "75385a5893d92e967f5f06dbe79a868dd42cd772678ad9db6a0b98c7a428e2be"
   },
   "providers": [
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "5de2c019545cd32b7ee1483ec7682f2197f947e9",
+      "commit": "20180f5ef4b00dcd18210e4ef19b1d3d38de7cee",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "947d0e653422ba04b655945fd0b61c4013b964f25715904665db2976a399a8ed",
       "provider_declared_source": {
@@ -29,9 +29,9 @@
     {
       "id": "ellmos-system-gui",
       "repository": "https://github.com/open201miles/201miles-universal-gui",
-      "commit": "1d583a75e875b1802bc7418380a367ee3056a533",
+      "commit": "25f2cfe45e817ad17b5ec111d56b92132453a514",
       "source_availability": "public-commit",
-      "provider_manifest_sha256": "9f71743570f0a3507e843bafd639c7e6d5b838348bb34fd0e87f6bd6c1aed968",
+      "provider_manifest_sha256": "4cc4ac16788dece9c9039597bee9419dfd7abacc5d25bb095abdf7213b7e6e48",
       "provider_declared_source": {
         "type": "git-repository",
         "path": ".",
@@ -65,9 +65,9 @@
     {
       "id": "assistant-core",
       "repository": "https://github.com/open201miles/assistant-core",
-      "commit": "df7514676aad95cbb0c1cd5e5a85da1bccde4f75",
+      "commit": "c1ccdecb0fe6ab47e98c8fe0fb46bb796e1a1403",
       "source_availability": "public-commit",
-      "provider_manifest_sha256": "f6ba9127b4ff62555e6f5a662e7ce810dc32a2ea3c62fbc0bde4d07df0fc2982",
+      "provider_manifest_sha256": "2ebbf2b41b42f055101c0d7b0ca40757aff30b3aa399c3d76ef16026626b4068",
       "provider_declared_source": {
         "type": "git-repository",
         "path": ".",
@@ -77,7 +77,7 @@
     {
       "id": "task-master",
       "repository": "https://github.com/open201miles/task-master",
-      "commit": "692d426ccdb9452660ac57b281e1221e5b0604dc",
+      "commit": "292b59b8ed7ccfcb9bc2534dfe06eba23972ba4a",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "91e66c1b0ced7b5f34d0e662eb8d52525b4fa79a790e2b24dfa11c9d648e04a8",
       "provider_declared_source": {
@@ -101,7 +101,7 @@
     {
       "id": "GARDENER",
       "repository": "https://github.com/open201miles/gardener",
-      "commit": "63f4142f4740470a646f1c3cd76b48095fbef19f",
+      "commit": "b42915d79662f3ddf0b3cf0800e89a6d2a9b60f9",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "54b56cce2422e0ba3462916e4a2bab3256f71103be848f66decbf45dced02c84",
       "provider_declared_source": {
@@ -125,7 +125,7 @@
     {
       "id": "lock-master",
       "repository": "https://github.com/open201miles/lock-master",
-      "commit": "a0ef858e9a157daed16447c2621ec0bcc4b38ada",
+      "commit": "1699c6b3ba01645bc6dd1902e222a5feb60113af",
       "source_availability": "public-commit",
       "provider_manifest_sha256": "302841fe95657fa7bb9d22a7d0e92eba4ef625a466673924a2cd2db0700c8036",
       "provider_declared_source": {
@@ -137,9 +137,9 @@
     {
       "id": "connectors",
       "repository": "https://github.com/open201miles/connectors",
-      "commit": "a0af6fd080fe4e0f32119bf7568df77d4f863673",
+      "commit": "f2cef1875faaef9e9a2b7da0d97d0c6e3dc3b132",
       "source_availability": "public-commit",
-      "provider_manifest_sha256": "d47f59ee74a71ab782fa6fee4c500f201f9cfd26a95ce35e59f0ee9ee1c93f6a",
+      "provider_manifest_sha256": "44f61be11d75f7532e7db7452467f6fd9f58ea2b176c60b1e8b4017616b4a9e0",
       "provider_declared_source": {
         "type": "local-directory",
         "path": ".",
@@ -232,13 +232,13 @@
     }
   ],
   "inputs_sha256": {
-    "system.v1.json": "bc073ace210d7987f3b8faabc3389e9d9cb73319cb604066ed407fd1a485156e",
-    "system.desktop.v1.json": "0afe4e87e3c7e96ac64bd27982d92d7f9dd575376d4de954a8739d343ec9d97a",
-    "system.roles.v1.json": "77b4a4d86304abba6a0050c6a901b33b58e64807162f453eb97e10c173fbd007",
-    "system.full.v1.json": "5f76f2a8630d4d807ae0d2b3181e3d0916d72442b7426d6d8515cd29c423535c",
-    "system.roles-pingpong.v1.json": "9c935a147e1aa7c50672225714b6fb570b30ca71ee8ec4b9239cfbfcf5c6a859",
-    "modules.catalog.json": "c59549d36bf761615fa20e61755621ebc98bdbf3ea84e42433bd93eb9ccc71aa",
-    "component-bindings.json": "d100d6b3b3c59bbfbe05cf0f3048d28ab3714751e6c3aa0276beda74b38237a4",
+    "system.v1.json": "402779ae916905d370f762ff340c598eb0d6bc33895ff6fdb5ed2fd8ba5d431d",
+    "system.desktop.v1.json": "52cbc1c2ef642a5498079ea17b52e36722a5008d6b10a6c0a5fd75b86cbbd2e6",
+    "system.roles.v1.json": "4d722d1e90dd5b3c912e904606416801214216feec2ab2051ad938ab7be3fe1f",
+    "system.full.v1.json": "16796f3a4877bd700da121eefe9099dab5f86eeb42e6819d1b52db5d8cb6f752",
+    "system.roles-pingpong.v1.json": "04541a02f15f27e8ffbc79c1edcd046bf505dc7d9720db82f1e3c80aade2ae25",
+    "modules.catalog.json": "9bfb6d439014ef520d8b3904adeeae47bc3b9c304d42e5e325e0edc37b80b710",
+    "component-bindings.json": "60b2c0996373fd29af50cfb3e1dbed6ba12cf0061c9e1c65e7c6111c6c0a466d",
     "python-lock.txt": "5c5dfaf0799678f1c58bf44229c1219fdf5ee0daa38f358e7e3343ff9ffaf167",
     "python-desktop-windows-x64.txt": "a89e63d4151081f87949af3e7a49e0be10d670bc23f86df7e6af3e769fef2213",
     "python-desktop-macos-arm64.txt": "9c26933e9e1a80543865888640d343c0f2af6b8da63916744551555b721b8245",

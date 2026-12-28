@@ -58,12 +58,12 @@
         "repository": "https://github.com/open201miles/mile201"
       },
       "adapters": [],
-      "commit_sha": "5de2c019545cd32b7ee1483ec7682f2197f947e9"
+      "commit_sha": "20180f5ef4b00dcd18210e4ef19b1d3d38de7cee"
     },
     {
       "schema": "ellmos.module.v2",
       "id": "ellmos-system-gui",
-      "version": "0.2.50",
+      "version": "0.2.51",
       "display_name": "ELLMOS System GUI",
       "category": "runtime",
       "kind": "ui",
@@ -107,7 +107,7 @@
         "path": ".",
         "repository": "https://github.com/open201miles/201miles-universal-gui"
       },
-      "commit_sha": "1d583a75e875b1802bc7418380a367ee3056a533"
+      "commit_sha": "25f2cfe45e817ad17b5ec111d56b92132453a514"
     },
     {
       "schema": "ellmos.module.v2",
@@ -239,7 +239,7 @@
       "kind": "library",
       "status": "active",
       "visibility": "public",
-      "description": "Storage-injected message orders, replies, and notification dispatch for assistant applications.",
+      "description": "Messages, notifications, calendars, routines, agenda reports and local aggregate summaries for assistant applications.",
       "package": "assistant-core",
       "entrypoints": {
         "python": "assistant_core"
@@ -248,7 +248,9 @@
         "messages.orders",
         "notifications.dispatch",
         "life.calendar",
-        "life.routines"
+        "life.routines",
+        "life.agenda",
+        "life.health-summary"
       ],
       "requires": [],
       "optional": [],
@@ -289,7 +291,7 @@
         "repository": "https://github.com/open201miles/assistant-core"
       },
       "adapters": [],
-      "commit_sha": "df7514676aad95cbb0c1cd5e5a85da1bccde4f75"
+      "commit_sha": "c1ccdecb0fe6ab47e98c8fe0fb46bb796e1a1403"
     },
     {
       "schema": "ellmos.module.v2",
@@ -422,7 +424,7 @@
           "starter": "taskplan/starters/posix/pingpong.sh"
         }
       ],
-      "commit_sha": "692d426ccdb9452660ac57b281e1221e5b0604dc"
+      "commit_sha": "292b59b8ed7ccfcb9bc2534dfe06eba23972ba4a"
     },
     {
       "schema": "ellmos.module.v2",
@@ -555,7 +557,7 @@
         "repository": "https://github.com/open201miles/gardener"
       },
       "adapters": [],
-      "commit_sha": "63f4142f4740470a646f1c3cd76b48095fbef19f"
+      "commit_sha": "b42915d79662f3ddf0b3cf0800e89a6d2a9b60f9"
     },
     {
       "schema": "ellmos.module.v2",
@@ -728,7 +730,7 @@
         "repository": "https://github.com/open201miles/lock-master"
       },
       "adapters": [],
-      "commit_sha": "a0ef858e9a157daed16447c2621ec0bcc4b38ada"
+      "commit_sha": "1699c6b3ba01645bc6dd1902e222a5feb60113af"
     },
     {
       "schema": "ellmos.module.v2",
@@ -757,7 +759,8 @@
       },
       "provides": [
         "connector.messaging",
-        "connector.webhook"
+        "connector.webhook",
+        "connector.account-check"
       ],
       "requires": [],
       "optional": [],
@@ -789,7 +792,7 @@
         "repository": "https://github.com/open201miles/connectors"
       },
       "adapters": [],
-      "commit_sha": "a0af6fd080fe4e0f32119bf7568df77d4f863673"
+      "commit_sha": "f2cef1875faaef9e9a2b7da0d97d0c6e3dc3b132"
     },
     {
       "schema": "ellmos.module.v2",
