@@ -11,7 +11,7 @@
       "component_type": "module",
       "catalog_id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "5de2c019545cd32b7ee1483ec7682f2197f947e9",
+      "commit": "20180f5ef4b00dcd18210e4ef19b1d3d38de7cee",
       "placement_id": "mile201",
       "required_provides": [
         "runtime.host"
@@ -44,7 +44,7 @@
       "component_type": "module",
       "catalog_id": "assistant-core",
       "repository": "https://github.com/open201miles/assistant-core",
-      "commit": "df7514676aad95cbb0c1cd5e5a85da1bccde4f75",
+      "commit": "c1ccdecb0fe6ab47e98c8fe0fb46bb796e1a1403",
       "placement_id": "assistant-core",
       "required_provides": [
         "messages.orders"
@@ -55,7 +55,7 @@
       "component_type": "module",
       "catalog_id": "task-master",
       "repository": "https://github.com/open201miles/task-master",
-      "commit": "692d426ccdb9452660ac57b281e1221e5b0604dc",
+      "commit": "292b59b8ed7ccfcb9bc2534dfe06eba23972ba4a",
       "placement_id": "task-master",
       "required_provides": [
         "tasks.default"
@@ -77,7 +77,7 @@
       "component_type": "module",
       "catalog_id": "GARDENER",
       "repository": "https://github.com/open201miles/gardener",
-      "commit": "63f4142f4740470a646f1c3cd76b48095fbef19f",
+      "commit": "b42915d79662f3ddf0b3cf0800e89a6d2a9b60f9",
       "placement_id": "GARDENER",
       "required_provides": [
         "memory.organic"
@@ -99,7 +99,7 @@
       "component_type": "module",
       "catalog_id": "lock-master",
       "repository": "https://github.com/open201miles/lock-master",
-      "commit": "a0ef858e9a157daed16447c2621ec0bcc4b38ada",
+      "commit": "1699c6b3ba01645bc6dd1902e222a5feb60113af",
       "placement_id": "lock-master",
       "required_provides": [
         "control.locks"
@@ -110,7 +110,7 @@
       "component_type": "module",
       "catalog_id": "connectors",
       "repository": "https://github.com/open201miles/connectors",
-      "commit": "a0af6fd080fe4e0f32119bf7568df77d4f863673",
+      "commit": "f2cef1875faaef9e9a2b7da0d97d0c6e3dc3b132",
       "placement_id": "connectors",
       "required_provides": [
         "connector.messaging"
@@ -195,5 +195,5 @@
       "provider_manifest": "ellmos-module.v2.json"
     }
   },
-  "content_hash": "826990b9e99bd2bf0d06229e26b0b38b1216d61e86b9c0f3627383c90cac4fc5"
+  "content_hash": "d34ecb5f33a1d63db2019c16d353be55f314dad5e1d077e1a517b96d21a3242c"
 }

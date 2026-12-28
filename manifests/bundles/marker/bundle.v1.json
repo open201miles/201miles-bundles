@@ -44,7 +44,7 @@
       "type": "module",
       "ref": {
         "ref": "module:ellmos-system-gui",
-        "version": "0.2.50"
+        "version": "0.2.51"
       },
       "role": "shared-operator-gui-distribution",
       "requirement": "required",
@@ -88,7 +88,7 @@
       "type": "module",
       "ref": {
         "ref": "module:task-master",
-        "version": "692d426ccdb9452660ac57b281e1221e5b0604dc"
+        "version": "292b59b8ed7ccfcb9bc2534dfe06eba23972ba4a"
       },
       "role": "task-selection",
       "requirement": "required",
@@ -110,7 +110,7 @@
       "type": "module",
       "ref": {
         "ref": "module:GARDENER",
-        "version": "63f4142f4740470a646f1c3cd76b48095fbef19f"
+        "version": "b42915d79662f3ddf0b3cf0800e89a6d2a9b60f9"
       },
       "role": "organic-memory",
       "requirement": "required",
@@ -143,7 +143,7 @@
       "type": "module",
       "ref": {
         "ref": "module:connectors",
-        "version": "a0af6fd080fe4e0f32119bf7568df77d4f863673"
+        "version": "f2cef1875faaef9e9a2b7da0d97d0c6e3dc3b132"
       },
       "role": "connectors",
       "requirement": "required",
@@ -292,5 +292,5 @@
     }
   },
   "default_profile": "server",
-  "content_hash": "88c919cbc18d1d33b721a1ae66b955231ab64f8ccd2963e79f2b2250fa273aeb"
+  "content_hash": "0b0f6f7e1655471dcee66b612aec6a1fc36d2d69573252f092d267b465d5e602"
 }
