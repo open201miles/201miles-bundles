@@ -1,0 +1,5 @@
+# Desktop client and device keyring, in addition to the unchanged server lock.
+-r python-lock.in
+pystray>=0.19.5
+pillow>=10
+keyring>=25,<26

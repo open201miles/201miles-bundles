@@ -1,0 +1,14 @@
+{
+  "schema": "ellmos.system.v1",
+  "id": "marker",
+  "authority": {
+    "runtime_authority": false
+  },
+  "bundle_refs": [
+    {
+      "ref": "marker",
+      "content_hash": "0b0f6f7e1655471dcee66b612aec6a1fc36d2d69573252f092d267b465d5e602",
+      "profile": "desktop"
+    }
+  ]
+}

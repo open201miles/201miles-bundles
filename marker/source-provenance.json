@@ -1,0 +1,251 @@
+{
+  "status": "public-source-pins",
+  "github_publication_pending": false,
+  "skills_registry": {
+    "uri": "repo://open201miles/skills@dccfdd8a8f82979ee730ac968438f4f2b1bd1209/registry/components.json",
+    "sha256": "6500daebb9b546f102509c1e7188d0e3b23334ee8a8af5fbef4bc56457431910",
+    "git_blob": "825773d77be22c410a64419a60a3252a67fd77a5",
+    "marker_skill_references": 1
+  },
+  "gui_release": {
+    "tag": "v0.2.51",
+    "source_commit": "25f2cfe45e817ad17b5ec111d56b92132453a514",
+    "archive_sha256": "2907c99f475383beeb086ac203d5c690e59a5ca363f1a85affc18a6300cd6909",
+    "dist_manifest_sha256": "75385a5893d92e967f5f06dbe79a868dd42cd772678ad9db6a0b98c7a428e2be"
+  },
+  "providers": [
+    {
+      "id": "mile201",
+      "repository": "https://github.com/open201miles/mile201",
+      "commit": "20180f5ef4b00dcd18210e4ef19b1d3d38de7cee",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "947d0e653422ba04b655945fd0b61c4013b964f25715904665db2976a399a8ed",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/mile201"
+      }
+    },
+    {
+      "id": "ellmos-system-gui",
+      "repository": "https://github.com/open201miles/201miles-universal-gui",
+      "commit": "25f2cfe45e817ad17b5ec111d56b92132453a514",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "4cc4ac16788dece9c9039597bee9419dfd7abacc5d25bb095abdf7213b7e6e48",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/201miles-universal-gui"
+      }
+    },
+    {
+      "id": "201miles-chat",
+      "repository": "https://github.com/open201miles/201miles-chat",
+      "commit": "9ec1cdb021900d76116c285f3085b26bbc9eb6ab",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "07b62181756a4d3b38a638a21879e2e8f8aae9cc56e4779a368f07c20b6c56f2",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/201miles-chat"
+      }
+    },
+    {
+      "id": "ellmos-scheduler",
+      "repository": "https://github.com/open201miles/201miles-scheduler",
+      "commit": "f5d21814f04c0e2945ad4ee24b549baf1a52c11e",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "c15c4587ef315f3b606011a1883ae6e5356758051cac1147ffeb4cc3f122c718",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/201miles-scheduler"
+      }
+    },
+    {
+      "id": "assistant-core",
+      "repository": "https://github.com/open201miles/assistant-core",
+      "commit": "c1ccdecb0fe6ab47e98c8fe0fb46bb796e1a1403",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "2ebbf2b41b42f055101c0d7b0ca40757aff30b3aa399c3d76ef16026626b4068",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/assistant-core"
+      }
+    },
+    {
+      "id": "task-master",
+      "repository": "https://github.com/open201miles/task-master",
+      "commit": "292b59b8ed7ccfcb9bc2534dfe06eba23972ba4a",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "91e66c1b0ced7b5f34d0e662eb8d52525b4fa79a790e2b24dfa11c9d648e04a8",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/task-master"
+      }
+    },
+    {
+      "id": "USMC",
+      "repository": "https://github.com/open201miles/usmc",
+      "commit": "91ae412e6792b2a27763ca56025247b9045aeb86",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "fbc958accaefdaafd0a6345b99396a95e94e7a3a3515c207ba3064411ae20e62",
+      "provider_declared_source": {
+        "type": "local-directory",
+        "path": ".",
+        "repository": "https://github.com/open201miles/usmc"
+      }
+    },
+    {
+      "id": "GARDENER",
+      "repository": "https://github.com/open201miles/gardener",
+      "commit": "b42915d79662f3ddf0b3cf0800e89a6d2a9b60f9",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "54b56cce2422e0ba3462916e4a2bab3256f71103be848f66decbf45dced02c84",
+      "provider_declared_source": {
+        "type": "local-directory",
+        "path": ".",
+        "repository": "https://github.com/open201miles/gardener"
+      }
+    },
+    {
+      "id": "policy-registry",
+      "repository": "https://github.com/open201miles/policy-registry",
+      "commit": "d381a07db8d2313a8b4d8df04104c774d11e8fac",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "7be1a5363e8d910feb5d590a2dfcee9199d4d7d7624f0e5d6c04b8f7b02a5940",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/policy-registry"
+      }
+    },
+    {
+      "id": "lock-master",
+      "repository": "https://github.com/open201miles/lock-master",
+      "commit": "1699c6b3ba01645bc6dd1902e222a5feb60113af",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "302841fe95657fa7bb9d22a7d0e92eba4ef625a466673924a2cd2db0700c8036",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/lock-master"
+      }
+    },
+    {
+      "id": "connectors",
+      "repository": "https://github.com/open201miles/connectors",
+      "commit": "f2cef1875faaef9e9a2b7da0d97d0c6e3dc3b132",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "44f61be11d75f7532e7db7452467f6fd9f58ea2b176c60b1e8b4017616b4a9e0",
+      "provider_declared_source": {
+        "type": "local-directory",
+        "path": ".",
+        "repository": "https://github.com/open201miles/connectors"
+      }
+    },
+    {
+      "id": "ocean-resources",
+      "repository": "https://github.com/open201miles/201miles-resources",
+      "commit": "4ed8e4183dd2728ef1d38a0ec64a7f77c26209a5",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "f8d48d865f5b9806a756afcb21535c27012d205bedf3b628acfcdd20e86269ca",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/201miles-resources"
+      }
+    },
+    {
+      "id": "201miles-agent-bridge",
+      "repository": "https://github.com/open201miles/201miles-agent-bridge",
+      "commit": "349294f68f4233733d96091ca004c984d2512f6e",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "698f044df9f9fe5afda3cf04f920a3493b7c0d5a39e5c2dfb87b8af1f66f3a3a",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/201miles-agent-bridge"
+      }
+    },
+    {
+      "id": "ellmos-talk",
+      "repository": "https://github.com/open201miles/201miles-talk",
+      "commit": "bf7c89c21432cf4165ec93a4c756e1ccdee945a1",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "f36cfcbe9a47ba6a3b70ab66c3dda5521a9db541acbf1798e9a5580dceb69571",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/201miles-talk"
+      }
+    },
+    {
+      "id": "llm-note",
+      "repository": "https://github.com/13upto200/llm-note",
+      "commit": "d2e31cd493c45804243f262b596c52f41b4b9d56",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "6391d76e740ae8f354ca0cd8cdcf6419c4a2ae79758cef0c98851f83559e5641",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/doc-bricks/llm-note.git"
+      }
+    },
+    {
+      "id": "ellmos-tray",
+      "repository": "https://github.com/open201miles/201miles-tray",
+      "commit": "c5341be80b4e91c126179066040348d880572632",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "61fa77a348df72531c7bd089ebafb089412ae0cea9c2d70572a3eef639493444",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/201miles-tray"
+      }
+    },
+    {
+      "id": "agents-heart",
+      "repository": "https://github.com/open201miles/agents-heart",
+      "commit": "1dd9e374f730bbe5c9054ad15a5f2947b9e03411",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "f3bdb2f04f4f0dcdd394cbfd774304524c0a584209e8a227cd494e107e02a2a3",
+      "provider_declared_source": {
+        "type": "git-repository",
+        "path": ".",
+        "repository": "https://github.com/open201miles/agents-heart"
+      }
+    },
+    {
+      "id": "clutch",
+      "repository": "https://github.com/open201miles/clutch",
+      "commit": "67c5b72fd2ea6d1e91e47f363d8ab9f951b9fd44",
+      "source_availability": "public-commit",
+      "provider_manifest_sha256": "5897015b4dad327c288a302a3f815213c1ef8b620f8a79ed8b5e0a0899a5de1b",
+      "provider_declared_source": {
+        "type": "local-directory",
+        "path": ".",
+        "repository": "https://github.com/ellmos-ai/clutch"
+      }
+    }
+  ],
+  "inputs_sha256": {
+    "system.v1.json": "402779ae916905d370f762ff340c598eb0d6bc33895ff6fdb5ed2fd8ba5d431d",
+    "system.desktop.v1.json": "52cbc1c2ef642a5498079ea17b52e36722a5008d6b10a6c0a5fd75b86cbbd2e6",
+    "system.roles.v1.json": "4d722d1e90dd5b3c912e904606416801214216feec2ab2051ad938ab7be3fe1f",
+    "system.full.v1.json": "16796f3a4877bd700da121eefe9099dab5f86eeb42e6819d1b52db5d8cb6f752",
+    "system.roles-pingpong.v1.json": "04541a02f15f27e8ffbc79c1edcd046bf505dc7d9720db82f1e3c80aade2ae25",
+    "modules.catalog.json": "9bfb6d439014ef520d8b3904adeeae47bc3b9c304d42e5e325e0edc37b80b710",
+    "component-bindings.json": "60b2c0996373fd29af50cfb3e1dbed6ba12cf0061c9e1c65e7c6111c6c0a466d",
+    "python-lock.txt": "5c5dfaf0799678f1c58bf44229c1219fdf5ee0daa38f358e7e3343ff9ffaf167",
+    "python-desktop-windows-x64.txt": "a89e63d4151081f87949af3e7a49e0be10d670bc23f86df7e6af3e769fef2213",
+    "python-desktop-macos-arm64.txt": "9c26933e9e1a80543865888640d343c0f2af6b8da63916744551555b721b8245",
+    "python-desktop-linux-x64.txt": "27c522a9dc7498967e35f37381d9f7d1f079f0fcc979d020db3a6b6a4e67024c",
+    "python-roles.txt": "8bbf56eef6d7d5c777f9a94099c92418de23203bd626224de203412494740a1d",
+    "python-full-windows-x64.txt": "62f589904acf98e25213bd599a314c9e0b028cb959520ff083bfbd494fcd8b1f",
+    "python-full-macos-arm64.txt": "a9a0b7550abb3676d33b098c91a0b912a71478bd1f71b635d0e80b57de79beaa",
+    "python-full-linux-x64.txt": "c22a5b169240d49a8b81baf79d8b75ed5fb876d30f2c76067ba5cb2709b6e451"
+  }
+}

@@ -1,38 +1,38 @@
-## Last-checked: 2026-09-19
+## Last-checked: 2026-12-26
 
 # bundles
 
-Canonical repository: https://github.com/ellmos-ai/bundles
+Canonical repository: https://github.com/open201miles/201miles-bundles
 
 ## Status
 
-**Public repository.** Waves 1 and 2, containing the thirteen bundles in this
-projection, were released on 2026-08-08 after their publication check and an
+**Public repository.** Waves 1 and 2, containing the original thirteen bundles,
+were released on 2026-08-08 after their publication check and an
 explicit owner decision. Future waves remain independently gated: a recipe is
 added only after its wave's branding, publication check and explicit owner
 decision meet the three release conditions in `README.md`.
 
 ## Summary
 
-`bundles` is the recipe layer of the ellmos ecosystem: bundle manifests, a
+`bundles` is the recipe layer of the open201miles ecosystem (mile201): bundle manifests, a
 catalogue excerpt, and the export tool that projects them out of a private
 composition repository. A bundle manifest is a recipe — the ingredient list
 (components, all public on their own) plus the seed (which parts belong
 together, which role each fills, which alternative was chosen and why). The
 manifests are not maintained here; they are reproducibly projected from the
-private source. The 17 manifest-like JSON artefacts (bundle manifests,
+private source. The 19 manifest-like JSON artefacts (bundle manifests,
 catalogue, contracts and export receipt) carry a `content_hash` over their
 canonical JSON content with that field omitted. The design-token JSON,
 Markdown, SVG, PNG and Python files do not make that field-level guarantee.
 
 ## Audience
 
-- Readers of the ellmos ecosystem who want to see how its components compose
+- Readers of the open201miles ecosystem who want to see how its components compose
   into working units, not just that the components exist.
 - Anyone deciding whether a given set of skills, agent roles and access
   surfaces adds up to something coherent before deploying it.
-- Maintainers of the sibling repository `open-ocean` (the runtime that will
-  eventually consume these recipes) and of the source composition repository.
+- Maintainers of the sibling repository `201miles-adaptive-installer` (which
+  installs marker) and of the source composition repository.
 
 ## Important Files
 
@@ -47,6 +47,8 @@ Markdown, SVG, PNG and Python files do not make that field-level guarantee.
   with every banner.
 - `docs/bundles/<bundle-id>.md` — one page per bundle, in German.
 - `tools/export_from_source.py` — the reproducible projection tool.
+- `marker/provider-pins.v1.json` — the source revisions and GUI release used by marker.
+- `tools/bind_marker.py` — generate the placement and registry files from those pins.
 - `tools/generate_banner.py` — the banner generator (frozen design system).
 - `SECURITY.md` — security policy, zero-egress guarantees, and 48-hour response SLA.
 - `MARKETING-LOG.txt` — personas, discoverability keywords, and ecosystem positioning.
@@ -54,20 +56,25 @@ Markdown, SVG, PNG and Python files do not make that field-level guarantee.
 ## Search Phrases
 
 ```text
-ellmos bundle manifest recipe seed ingredient list
+open201miles mile201 bundle manifest recipe seed ingredient list
 bundle catalogue composition knowledge choice groups
-ellmos-ai bundles recipe layer open-ocean
+open201miles bundles recipe layer adaptive installer
 reproducible export projection content_hash verification
-which components form a working ellmos deployment
+which components form a working mile201 deployment
 ```
 
 ## Boundaries
 
-`bundles` is not a runtime and starts nothing on its own — a recipe is
-executed by an agent CLI the reader already runs, not by this repository.
-The full consuming system is `open-ocean`, a separate repository, kept apart
-so that a recipe available today never implies a system that is not built
-yet. Bundles whose components are not all public are deliberately absent
-rather than shipped with their alternatives trimmed away. This index
-describes the 14 bundles currently in the projection; it is not the full
-catalogue the private source repository holds.
+The catalog contains 15 bundles. The marker composition includes 14 source modules
+(the mile201 host and 13 additional modules) and a separate GUI release archive.
+Choose marker/system.desktop.v1.json and a matching desktop lock for 15 source modules
+including the optional tray. Details in docs/bundles/marker.md.
+Use marker/system.roles.v1.json and marker/python-roles.txt for 16 source modules.
+Use marker/system.full.v1.json with the matching full lock for 17 source modules.
+Only marker/system.roles-pingpong.v1.json adds a PingPong role template with the roles lock.
+This needs the pinned standalone skills checkout. The template supplies no scripts or rights.
+Role control requires a separate workspace opt-in. The host chooses only local models.
+Follow the quickstart in https://github.com/open201miles/201miles-adaptive-installer
+with the exact bundle and registry revisions expected by that installer.
+A catalog entry alone does not install or activate a module. The private source
+catalog also contains recipes omitted from the public projection.

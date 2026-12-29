@@ -1,21 +1,21 @@
-<img src="assets/banner.png" width="100%" alt="bundles Banner">
+<img src="assets/banner-201miles.png" width="100%" alt="201miles bundles banner: colour-grouped buoy sets led by an orange marker buoy">
 <!-- alternate banners: assets/banner-b.png, assets/banner-c.png (swap on occasion) -->
 
 # bundles
 
-The recipe layer of the ellmos ecosystem: bundle manifests, catalogues, and composition
+The recipe layer of the open201miles ecosystem (mile201): bundle manifests, catalogues, and composition
 knowledge.
 
-[![CI](https://github.com/ellmos-ai/bundles/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/bundles/actions/workflows/ci.yml)
+[![CI](https://github.com/open201miles/201miles-bundles/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/201miles-bundles/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Tests: pytest](https://img.shields.io/badge/tests-pytest-blue.svg)](tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Bundles: 14](https://img.shields.io/badge/bundles-14%20manifests-informational.svg)](manifests/bundles.catalog.v1.json)
+[![Bundles: 15](https://img.shields.io/badge/bundles-15%20manifests-informational.svg)](manifests/bundles.catalog.v1.json)
 [![Schema: v1](https://img.shields.io/badge/schema-ellmos.bundle.v1-blueviolet.svg)](contracts/bundle-family-contract.v1.json)
 [![Status: Public Release](https://img.shields.io/badge/status-public%20release-success.svg)](README.md#read-this-first-what-a-bundle-is-and-what-it-is-not)
 [![llms.txt](https://img.shields.io/badge/llms.txt-ready-blue.svg)](llms.txt)
-[![Ecosystem: ellmos-ai](https://img.shields.io/badge/ecosystem-ellmos--ai-orange.svg)](https://github.com/ellmos-ai)
+[![Ecosystem: open201miles](https://img.shields.io/badge/ecosystem-open201miles-orange.svg)](https://github.com/open201miles)
 
 *[Deutsch](README_de.md)*
 
@@ -35,11 +35,11 @@ knowledge.
 unit, which role each fills, what it provides and consumes, and which alternatives were weighed.
 They are machine-readable and you can compute with them — but nothing here starts.
 
-There is no installer yet and no runtime of our own yet, so a recipe is executed by an agent CLI
-you already run. The full system that will eventually consume these recipes is built in a
-separate repository, **open-ocean**. Keeping the two apart is deliberate: the recipes are ready
-months before the system is, and a repository that shipped recipes under the system's name would
-be promising something that does not exist yet.
+For **mile201**, the [201miles-adaptive-installer](https://github.com/open201miles/201miles-adaptive-installer) reads the `marker` recipe,
+places the sources and prepares the local host. Start with the
+[installation steps below](#run-the-marker-composition-from-public-sources).
+The other recipes document how to compose components. Check each component's
+setup instructions before using it.
 
 ## Why a recipe is worth publishing at all
 
@@ -56,7 +56,7 @@ afterthought.
 
 ## What is in here today
 
-14 bundles: two rings and one host. Every component of every one of them is publicly available today,
+15 bundles: two rings, one local host (formerly BACH) and the `marker` composition. Every component of every one of them is publicly available today,
 optional components included — that is the admission criterion.
 
 **Ring 1 — the functional core.** The smallest set that adds up to a working system: memory both
@@ -83,18 +83,66 @@ short and long, access to an agent, selection knowledge, and a way to acquire kn
 | `ellmos-finance-assist-bundle` | domain | uas | 3 |
 | `ellmos-knowledge-search-choice-bundle` | choice | — | 1 |
 
-**Host — where the rings run.** The local host of an OCEAN system in its BACH edition. A composition
+**Host — where the rings run.** The local host of a mile201 system in its legacy mile200 edition (formerly BACH). A composition
 combines its capability bundles with exactly one host.
 
 | Bundle | Class | Pillar | Components | What it carries |
 |---|---|---|---|---|
-| `ocean-local-bach-host` | platform | control | 3 | the BACH runtime and the shared operator GUI it serves |
+| `ocean-local-bach-host` | platform | control | 3 | the mile200 runtime (formerly BACH) and the shared operator GUI it serves |
+| [`marker`](docs/bundles/marker.md) | platform | control | 19 | mile201 host, shared GUI, optional tray, role control and PingPong template |
 
-67 component slots in total. `manifests/bundles.catalog.v1.json` is the index.
+The catalog lists 86 component slots across all bundles. A slot can refer to a module used in several bundles.
+See `manifests/bundles.catalog.v1.json` for the index.
 
 **What is deliberately absent:** bundles whose components are not all public yet. A recipe with
 its alternatives trimmed away to make it publishable loses the very seed that made it worth
 having, so those wait rather than ship diminished.
+
+## Run the `marker` composition from public sources
+
+The `marker` bundle binds the `mile201` runtime host and its modules to exact public commits (`marker/provider-pins.v1.json`; the overlay in `marker/` is generated from it by `tools/bind_marker.py`). The Python side is locked as well, so a fresh machine needs public sources only:
+
+- `marker/python-lock.txt` is a hash-locked requirements file, generated with `uv` from `marker/python-lock.in`. It pins the runtime dependencies of the 14 source modules (the `mile201` host plus 13 additional modules), including FastAPI, Uvicorn, Pydantic, httpx and cryptography and the build backends the modules build with (`setuptools`, `wheel`, `hatchling`): 29 packages, every published file hash of each version. The same file serves Windows, macOS and Linux. It is made for Python 3.12; its first line says so, and the installer refuses another minor version.
+- The GUI is a separate release archive. Use the installer's [quickstart](https://github.com/open201miles/201miles-adaptive-installer#quickstart--usage)
+  to obtain its matching recipe and skills registry, inspect `plan` and place the
+  components with `up --apply --place-only` before building the Python environment. The installer pins a specific recipe commit.
+  Run the following in the installer checkout with the bundles checkout at
+  `../bundles` and the workspace at `../mile201-workspace`. Check the expected
+  digest against that release before applying. Pair only the intended local device.
+
+```bash
+python ocean.py env --workspace ../mile201-workspace --lock ../bundles/marker/python-lock.txt \
+  --lock-sha256 5c5dfaf0799678f1c58bf44229c1219fdf5ee0daa38f358e7e3343ff9ffaf167 --apply
+python ocean.py start --workspace ../mile201-workspace
+python ocean.py pair --workspace ../mile201-workspace
+```
+
+`env --apply` installs the locked packages with `--require-hashes --only-binary=:all:` (the one step that downloads wheels) and builds the 14 modules from their placed sources against the locked backends, without dependencies or an index. The file needs LF line endings; `.gitattributes` keeps them in a Windows checkout, and a different hash is refused.
+
+To move a pin or a dependency: edit `marker/python-lock.in` or the pins, regenerate with `uv pip compile --generate-hashes --python-version 3.12 --no-header --no-annotate marker/python-lock.in` (the output is the same for `--python-platform x86_64-pc-windows-msvc`, `aarch64-apple-darwin` and `x86_64-unknown-linux-gnu`), keep the three comment lines at the top of the lock, and update the SHA-256 here and in `README_de.md`. `tests/test_python_lock.py` fails until both agree.
+
+**Desktop profile.** The server keeps 14 source modules. The desktop profile adds the tray for
+15 source modules and the same GUI archive. Select `marker/system.desktop.v1.json` for both
+`plan` and `up` and use the [matching desktop lock](docs/bundles/marker.md) for `env`.
+Verify its SHA-256 against `marker/source-provenance.json` at the pinned bundle commit.
+Start the tray separately in the local desktop session using the
+[installer instructions](https://github.com/open201miles/201miles-adaptive-installer/blob/main/docs/desktop-tray.md).
+No tray or login item starts with the service.
+
+**Local role control.** Choose `marker/system.roles.v1.json` with `marker/python-roles.txt`
+for 16 source modules, including agents-heart and clutch. Choose `marker/system.full.v1.json`
+with the platform-specific full lock for 17 source modules including the tray. All profiles
+use the same GUI archive. Enable role dispatch separately for the intended workspace.
+See [profile selection](docs/bundles/marker.md) for the operator settings.
+
+**Optional PingPong template.** Use `marker/system.roles-pingpong.v1.json` with
+`marker/python-roles.txt` to add one template to the roles profile. Supply
+`--skills-registry` from the exact standalone Git checkout of the skills repository.
+The installer needs its GUI extra for YAML support. Only the two Markdown files
+are installed. No scripts run and no tool rights are granted. All other profiles,
+including full, omit this skill. Preview changes with `python ocean.py update` before
+confirming a new selection or revision with `--skill-selection pingpong`, or
+removal with `--skill-selection none`.
 
 ## How to read a manifest
 
@@ -109,36 +157,28 @@ having, so those wait rather than ship diminished.
 | `class` | `platform`, `domain` and `hosted-private` are functional; `choice` is a selection register; `synthetic` expands to its members |
 | `content_hash` | over the manifest without the field itself, so it can be verified in place |
 
-## Composition lifecycle & runtime execution
-
-A bundle manifest is executed by an agent runtime (such as `open-ocean` or an agent CLI) through a deterministic, four-stage composition process:
+## From the marker recipe to a running workspace
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Developer as Developer / Agent CLI
-    participant Catalog as Manifest Catalog
-    participant Manifest as Bundle Manifest
-    participant Graph as Capability Resolver
-    participant Runtime as Agent Runtime (open-ocean)
-
-    Developer ->> Catalog: Request bundle (e.g. ellmos-working-memory-bundle)
-    Catalog -->> Developer: Return manifest reference and schema (v1)
-    Developer ->> Manifest: Load JSON manifest and verify content_hash
-    Manifest -->> Developer: Component definitions, roles, and choice groups
-    Developer ->> Graph: Build capability graph (provides / consumes)
-    Graph ->> Graph: Match required capabilities and resolve choice groups
-    Graph -->> Runtime: Composition graph ready
-    Runtime ->> Runtime: Instantiate modules, skills, and access surfaces
-    Runtime -->> Developer: Working agent unit initialized
+    actor Operator
+    participant Installer as 201miles-adaptive-installer
+    participant Recipe as marker
+    participant Workspace
+    Operator ->> Installer: plan
+    Installer ->> Recipe: Check source pins and bindings
+    Installer -->> Operator: Report selected sources and blockers
+    Operator ->> Installer: up --apply
+    Installer ->> Workspace: Place verified modules and GUI
+    Operator ->> Installer: env --apply
+    Installer ->> Workspace: Prepare Python environment
+    Operator ->> Installer: start
+    Workspace -->> Operator: Local service status
 ```
 
-### Execution phases
-
-1. **Discovery & Verification**: The caller queries `manifests/bundles.catalog.v1.json`, retrieves the target bundle manifest, and validates its cryptographic `content_hash` against the declared schema specifications (`ellmos.bundle.v1`).
-2. **Capability Graph Construction**: The resolver maps all component entries (`modules`, `skills`, `access surfaces`, `software apps`) and builds a directed acyclic graph of `provides` and `consumes` dependencies.
-3. **Choice & Constraint Resolution**: Where `choice_groups` exist, the resolver selects the best-fitting concrete component according to environment constraints and available host permissions.
-4. **Runtime Activation**: The caller or consuming runtime (`open-ocean`) instantiates the resolved components in topological order, binding APIs and user surfaces to form a cohesive agent swarm.
+Check the installed workspace with `python ocean.py status --workspace ../mile201-workspace`.
+Verify the reported components and the GUI in a paired session. A catalog entry
+alone establishes neither installation nor access to a capability.
 
 ## Status: the traffic light
 
@@ -147,7 +187,7 @@ and checked.
 
 | | |
 |---|---|
-| Bundles green-capable | **14** |
+| Bundles green-capable | **15** |
 | Blocked by components that are not public | 17 further bundles |
 | Largest single lever | largely resolved on 2026-08-08 — three of the four repositories are public; `ellmos-core` alone still blocks three bundles |
 
@@ -215,14 +255,14 @@ source is needed:
 python -I -S tools/validate_projection.py
 ```
 
-This read-only gate parses all 19 public JSON documents and verifies the 18 declared
+This read-only gate parses all 20 public JSON documents and verifies the 19 declared
 canonical SHA-256 hashes: UTF-8 JSON, sorted keys, compact separators, and only the
 document's own `content_hash` removed. Nested hashes remain reference pins. It checks
-the 14 catalog entries against manifest paths, IDs and hashes, public contract and
-choice-bundle pins, and the receipt's 17 unique public targets. Target paths must stay
+the 15 catalog entries against manifest paths, IDs and hashes, public contract and
+choice-bundle pins, and the receipt's 18 unique public targets. Target paths must stay
 inside the checkout, including resolved symbolic links.
 
-It also checks all 14 SVG banners and embedded previews against the frozen renderer,
+It also checks all 15 SVG banners and embedded previews against the frozen renderer,
 with the two catalog-backed pillar/chip exceptions described in
 [`assets/design/README.md`](assets/design/README.md). Missing pillar evidence fails;
 the gate never assigns a new pillar or changes an asset. Errors name the relative
@@ -234,12 +274,12 @@ The receipt's `source_sha256` fields hash private original bytes, not exported b
 The gate checks their format and the public targets, without resolving `source_path`
 or the private export contract. It proves public internal consistency and banner
 reproducibility; source authenticity, redaction completeness and private composition
-semantics remain with the source checks. The fixed 19/14/17 inventory covers this
+semantics remain with the source checks. The fixed 20/15/18 inventory covers this
 released projection and grants no authority to publish further recipes.
 
 ## Banners and pages
 
-**Status: the series is complete.** All 14 bundles have a banner, a page in German and a
+**Status: the series is complete.** All 15 bundles have a banner, a page in German and a
 self-contained local preview. The design was ratified on the pilot
 (`ellmos-daily-life-bundle`) and is frozen since: palettes, template and generator do not move
 any more, the series only adds scenes and polishes over the catalogue.
@@ -261,7 +301,7 @@ every banner in it.
 <p>
   <a href="docs/bundles/ellmos-agents-bundle.md"><img src="assets/banners/ellmos-agents-bundle.svg" width="404" alt="Agents Bundle — clear water"></a>
   <a href="docs/bundles/ellmos-coordination-choice-bundle.md"><img src="assets/banners/ellmos-coordination-choice-bundle.svg" width="404" alt="Coordination Choice Bundle — clear water"></a>
-  <a href="docs/bundles/ocean-local-bach-host.md"><img src="assets/banners/ocean-local-bach-host.svg" width="404" alt="OCEAN Local BACH Host — clear water"></a>
+  <a href="docs/bundles/ocean-local-bach-host.md"><img src="assets/banners/ocean-local-bach-host.svg" width="404" alt="mile201 Local Host (mile200) — clear water"></a>
 </p>
 
 **The harbour — `uas`**
@@ -315,6 +355,6 @@ no network references.
 
 MIT, chosen by the owner on 2026-08-08 and committed as [`LICENSE`](LICENSE). It covers
 everything in this repository — manifests, contracts, documentation and tools alike; there is no
-third-party code here to license separately, since both scripts under `tools/` use only the Python
+third-party code here to license separately, since the scripts under `tools/` use only the Python
 standard library. That settles the licence part of the publication check; its law and privacy
 parts stay open, per wave.

@@ -1,0 +1,11 @@
+# Runtime dependencies of the 14 marker source modules, including mile201
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic>=2.0,<3
+httpx>=0.27
+cryptography>=42
+tzdata>=2024.1
+# Build backends: the marker modules build with setuptools (>=77.0.3 is the highest floor; connectors, mile201 also need wheel), llm-note with hatchling
+setuptools>=77.0.3
+wheel
+hatchling>=1.25

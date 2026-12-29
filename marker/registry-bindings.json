@@ -1,0 +1,14 @@
+{
+  "schema": "ellmos.component-registry-bindings.v1",
+  "sources": {
+    "registry:skills-components": {
+      "uri": "repo://open201miles/skills@dccfdd8a8f82979ee730ac968438f4f2b1bd1209/registry/components.json",
+      "sha256": "6500daebb9b546f102509c1e7188d0e3b23334ee8a8af5fbef4bc56457431910"
+    },
+    "crosswalk:skills": {
+      "uri": "repo://marker/skills-crosswalk.json",
+      "sha256": "934eb12a5a358d64c938133fb66b2bda609a5dcb8cc0cedbdf0f72afc66fbda6"
+    }
+  },
+  "content_hash": "752049d2f806e3aad63fd0ac9ae611b7312ec9534386c299bfeb6302724b0baf"
+}

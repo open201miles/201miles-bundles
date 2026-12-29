@@ -1,6 +1,6 @@
 # Die Bundles im Überblick
 
-Alle **14** Bundles dieser Projektion, jedes mit Banner und eigener Seite. Gruppiert nach
+Alle **15** Bundles dieser Projektion, jedes mit Banner und eigener Seite. Gruppiert nach
 **Säule** — der Familie, zu der ein Bundle gehört: `memory` hält und findet Zustand, `control`
 steuert, `uas` bedient die Person direkt, `domain` trägt Fachgut.
 
@@ -8,7 +8,7 @@ Die Säule ist keine zweite Klasse und hat an der Deployment-Auflösung keinen A
 will, was ein Bundle im Betrieb *ist*, liest die Spalte **Klasse**: `platform` und `domain` sind
 funktional und zählen, `choice` ist ein Auswahlregister und zählt nicht.
 
-Zusammen 67 Komponenten-Plätze. Der maschinenlesbare Index ist
+Zusammen 86 Komponentenplätze. Der maschinenlesbare Index ist
 [`manifests/bundles.catalog.v1.json`](../../manifests/bundles.catalog.v1.json); diese Seite ist
 die lesbare Fassung davon.
 
@@ -32,6 +32,7 @@ die lesbare Fassung davon.
 | [<img src="../../assets/banners/ellmos-agents-bundle.svg" width="330" alt="Agents Bundle — Klarwasser">](ellmos-agents-bundle.md) | **[Agents Bundle](ellmos-agents-bundle.md)**<br>`ellmos-agents-bundle`<br>Zugang zur Laufzeit, die es noch nicht gibt | `platform` | 7 | 1 |
 | [<img src="../../assets/banners/ellmos-coordination-choice-bundle.svg" width="330" alt="Coordination Choice Bundle — Klarwasser">](ellmos-coordination-choice-bundle.md) | **[Coordination Choice Bundle](ellmos-coordination-choice-bundle.md)**<br>`ellmos-coordination-choice-bundle`<br>Auswahlregister: Sperren und Koordination | `choice` | 2 | 1 |
 | [<img src="../../assets/banners/ocean-local-bach-host.svg" width="330" alt="OCEAN Local BACH Host — Klarwasser">](ocean-local-bach-host.md) | **[OCEAN Local BACH Host](ocean-local-bach-host.md)**<br>`ocean-local-bach-host`<br>Der lokale Host der BACH-Ausgabe | `platform` | 3 | Host |
+| [<img src="../../assets/banners/marker.svg" width="330" alt="Marker — Klarwasser">](marker.md) | **[Marker](marker.md)**<br>`marker`<br>mile201 mit GUI, optionalem Tray, Rollensteuerung und PingPong-Vorlage | `platform` | 19 | Host |
 
 ## Hafen — `uas`
 

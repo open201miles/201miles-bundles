@@ -317,7 +317,7 @@
 
   <h2>Säule: woher sie kommt</h2>
   <p>
-    Diese Säule steht <strong>nicht</strong> im Manifest, sondern im Katalog. <code>manifests/bundles.catalog.v1.json</code> führt unter <code>pillars.omissions.approval_pinned</code> wörtlich <em>„intended pillar domain, not written“</em> — und den Grund: Der Manifest-Hash ist durch eine lebende Freigabe (<code>manifests/module-readme-discovery.approvals.v1.json</code>, <code>default_action: deny</code>) festgenagelt. Ein zusätzliches Feld würde eine erteilte Freigabe stillschweigend entwerten. Der Banner nimmt die Säule also aus dem Katalog, wo sie belegt ist, statt sie zu raten — und diese Seite sagt es, statt es zu verschweigen.
+    Der <a href="../../manifests/bundles.catalog.v1.json">Katalog</a> ordnet dieses Bundle unter <code>pillars.omissions.approval_pinned</code> der Säule „domain“ zu. Im Manifest bleibt das Feld frei, weil eine Freigabe an den bisherigen Hash gebunden ist. Die Freigabedatei liegt im Quellprojekt und gehört nicht zur öffentlichen Ausgabe. Für die Zuordnung im Banner genügt der Eintrag im Katalog.
   </p>
 
   <h2>Das Bild: Frachtwasser</h2>
