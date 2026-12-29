@@ -255,6 +255,13 @@ Zwei Eigenschaften machen das Ergebnis prüfbar statt bloß behauptet:
 python tools/export_from_source.py --source <pfad-zur-quelle> --check
 ```
 
+Vor dem ersten Schreibzugriff vergleicht der Exporter die Bundle-Kennungen. Fehlt eine
+bisherige Kennung, nennt er die betroffenen Bundles und bricht ab. Prüfe dann den
+Quellkatalog und die Exportfreigabe. Soll ein Bundle entfallen, lass die Änderung am
+Katalog vorher gesondert prüfen. `--check` liest nur. Der Rückgabewert 0 bedeutet
+Übereinstimmung, 1 meldet Unterschiede und 2 einen gesperrten Export oder ungültige
+Eingaben. Auch bei vollständiger Liste müssen die Versionen geprüft werden.
+
 ### Öffentliche Projektion offline prüfen
 
 In einem Checkout genügt Python 3.10+; Installation, Netzwerkzugriff und private
