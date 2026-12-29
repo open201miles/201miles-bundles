@@ -238,6 +238,8 @@ def transform(node: Any, rules: Rules) -> Any:
 
 
 def export_manifest(raw: dict[str, Any], rules: Rules) -> dict[str, Any]:
+    if not isinstance(raw, dict):
+        raise ExportError("invalid manifest object")
     manifest = transform(raw, rules)
     manifest["content_hash"] = canonical_hash(manifest)
     return manifest
@@ -283,6 +285,30 @@ def repin(values: dict[str, dict[str, Any]]) -> None:
     raise ExportError("hash re-pinning did not converge")
 
 
+def _strings(items: Any) -> bool:
+    return isinstance(items, list) and all(isinstance(item, str) and item.strip() for item in items)
+
+
+def _valid_rule(rule: dict[str, Any]) -> bool:
+    action = rule["action"]
+    if action in {"exclude", "exclude-file"}:
+        return _strings(rule.get("targets"))
+    if action == "strip-field":
+        return _strings(rule.get("fields"))
+    if action == "replace-field":
+        fields = rule.get("fields")
+        return (isinstance(fields, dict) and "provenance.repository" in fields
+                and all(isinstance(value, str) for value in fields.values()))
+    if action == "replace-terms":
+        return _strings(rule.get("terms")) and isinstance(rule.get("replacement"), str)
+    if action == "replace-value":
+        return (isinstance(rule.get("match"), str) and isinstance(rule.get("replacement"), str)
+                and isinstance(rule.get("match_pattern", ""), str))
+    if action == "rewrite-path":
+        return isinstance(rule.get("match"), str) or _strings(rule.get("match"))
+    return action == "resolved-at-source"
+
+
 def export_rules(contract: Any) -> Rules:
     """Check the inputs used as bundle paths and in the receipt before reading recipes."""
     scope = contract.get("export_scope") if isinstance(contract, dict) else None
@@ -295,6 +321,7 @@ def export_rules(contract: Any) -> Rules:
     if not isinstance(rules, list) or not all(
         isinstance(rule, dict) and all(isinstance(rule.get(key), str) and rule[key].strip()
                                       for key in ("id", "action"))
+        and _valid_rule(rule)
         for rule in rules
     ):
         raise ExportError("invalid strip rules in export contract")
@@ -327,9 +354,14 @@ def build(source: Path) -> dict[str, str]:
     # dangling reference, so they travel with it.
     wanted: set[str] = set()
     for value in values.values():
-        for item in value.get("functional_contracts", []):
-            path = item.get("path")
-            if isinstance(path, str) and path not in rules.excluded_files:
+        pins = value.get("functional_contracts", [])
+        if not isinstance(pins, list):
+            raise ExportError("invalid functional_contracts list in bundle manifest")
+        for item in pins:
+            path = item.get("path") if isinstance(item, dict) else None
+            if not isinstance(path, str) or not path.strip():
+                raise ExportError("invalid functional_contracts entry in bundle manifest")
+            if path not in rules.excluded_files:
                 wanted.add(path)
     for rel_src in sorted(wanted):
         src = source / rel_src
@@ -443,4 +475,8 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except ExportError as exc:
         print(f"error: {exc}", file=sys.stderr)
-        raise SystemExit(2)
+        raise SystemExit(2) from None
+    except (OSError, ValueError, TypeError, LookupError, AttributeError, ArithmeticError, RecursionError, re.error) as exc:
+        # Keep exit 1 exclusive to a successfully computed comparison.
+        print(f"error: cannot process export data ({type(exc).__name__})", file=sys.stderr)
+        raise SystemExit(2) from None

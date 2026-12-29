@@ -128,3 +128,40 @@ def test_bad_inputs_are_not_reported_as_ordinary_drift(tmp_path: Path, value: st
     assert proc.returncode == 2, proc.stderr
     assert "error:" in proc.stderr and "Traceback" not in proc.stderr
     assert not proc.stdout
+
+
+@pytest.mark.parametrize(("rule", "manifest", "message"), [
+    ({"action": "replace-value", "match": "sample", "replacement": None}, {"id": "sample"}, "rule"),
+    ({"action": "replace-value", "match": 7, "replacement": "public"}, {"id": "sample"}, "rule"),
+    ({"action": "replace-terms", "terms": ["sample"], "replacement": None}, {"id": "sample"}, "rule"),
+    ({"action": "replace-terms", "terms": "sample", "replacement": "public"}, {"id": "sample"}, "rule"),
+    ({"action": "replace-field", "fields": {"provenance.repository": 8}}, {"id": "sample"}, "rule"),
+    ({"action": "strip-field", "fields": "title"}, {"id": "sample"}, "rule"),
+    ({"action": "rewrite-path", "match": [None]}, {"id": "sample"}, "rule"),
+    ({"action": "exclude-file", "targets": "sample"}, {"id": "sample"}, "rule"),
+    (None, None, "manifest"),
+    (None, [], "manifest"),
+    (None, {"functional_contracts": None}, "functional_contracts"),
+    (None, {"functional_contracts": [None]}, "functional_contracts"),
+    (None, {"functional_contracts": [{"path": 3}]}, "functional_contracts"),
+])
+def test_bad_nested_inputs_stop_before_projection(tmp_path: Path, rule, manifest, message: str) -> None:
+    contract = tmp_path / exporter.CONTRACT_PATH
+    contract.parent.mkdir(parents=True)
+    contract.write_text(json.dumps({
+        "export_scope": {"bundles": ["sample"]},
+        "strip_rules": [{"id": "R1", **rule}] if rule else [],
+    }), encoding="utf-8")
+    bundle = tmp_path / "manifests/bundles/sample/bundle.v1.json"
+    bundle.parent.mkdir(parents=True)
+    bundle.write_text(json.dumps(manifest), encoding="utf-8")
+    proc = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", str(Path(exporter.__file__).resolve()),
+         "--check", "--source", str(tmp_path)],
+        cwd=tmp_path, check=False, capture_output=True, text=True, timeout=30,
+    )
+    assert proc.returncode == 2, proc.stderr
+    assert "error:" in proc.stderr and message in proc.stderr and "Traceback" not in proc.stderr
+    assert not proc.stdout
+    with pytest.raises(exporter.ExportError, match=message):
+        exporter.build(tmp_path)
