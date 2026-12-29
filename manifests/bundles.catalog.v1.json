@@ -15,7 +15,7 @@
   "skill_identity_source": {
     "registry": "open201miles/skills:registry/components.json",
     "crosswalk_path": "manifests/skills.registry.crosswalk.v1.json",
-    "crosswalk_sha256": "f8d2bb8f8e9b41ede6f7caabb20dc9c26ca3d299115ee9f92663b2996515cfe6",
+    "crosswalk_sha256": "ad85d8f1a0e2a4c59d98a28fb8b528123724c386a9b8b75af37a6b47650e46d6",
     "binding_manifest": "manifests/component.registry.bindings.v1.json",
     "authority": "external-registry-reference"
   },
@@ -27,7 +27,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "23e2fa8a6c3f1d96d6bb754ff9ba301f62916ebd0d3abd0f517bfb5d058a7c49",
+      "content_hash": "a9dad9b05ada0fe21652ae9bdebd948934f3efe7768d96373d826f38277c55cc",
       "pillar": "memory"
     },
     {
@@ -56,7 +56,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "choice",
-      "content_hash": "282e3b17b31efa7fef9250c5825139667393b9e3347d42c171f0525150d50e27",
+      "content_hash": "2993e8690b976e44352d7c1770e0c57e6b2556b239da2067fc38fa3d0ec15c04",
       "pillar": "control"
     },
     {
@@ -66,7 +66,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "choice",
-      "content_hash": "9166b4b2a6c7046a10c5c5f98d2fa0968f0703c322cec648dd49853b2da97327"
+      "content_hash": "8eeb3e9ec8954d2ee26d04896b18cfb654e05d514930dc2a18f56b2ca87568d8"
     },
     {
       "id": "ellmos-working-memory-bundle",
@@ -196,7 +196,7 @@
     ],
     "synthetic_meaning": "A bundle whose members are bundles. It is not a deployment unit of its own: deployment resolution expands it to its members and continues to count functional classes."
   },
-  "content_hash": "0b7722fd7acc9a8260a1ffc5dfc0baddfbbb00d63ba18d3760420760dd80ce02",
+  "content_hash": "46920bb764e94d1a395d376211b276468556d6cd776a9d4d6e5a10a1eb43a25b",
   "pillars": {
     "values": [
       "memory",

@@ -2,7 +2,7 @@
   "schema": "ellmos.open-ocean-export-receipt.v1",
   "id": "open-ocean-export-receipt",
   "source_repository": "private composition repository",
-  "source_commit": "c2a2d4ee79209527fa73b64b82fa64ca3442368c",
+  "source_commit": "721566ffed5c43fe71ee3425196fbb71f8ad8635",
   "export_contract": "contracts/github-export-projection.v1.json",
   "export_contract_sha256": "b9127055750fa47ebce60c57beb105d0625542b4750886375948e47eb7d0785d",
   "rules_applied": [
@@ -28,12 +28,12 @@
     {
       "exported_path": "contracts/choice-bundle-contract.v1.json",
       "source_path": "contracts/choice-bundle-contract.v1.json",
-      "source_sha256": "b423c0490f8aff2b631b741bfec84d1d3e94edd3295adf26c90c754b0eeacf58"
+      "source_sha256": "45321989553bdd1b9b55f9f504fc104a36d1a66eb56b7e030fd18c3c10ad804e"
     },
     {
       "exported_path": "manifests/bundles.catalog.v1.json",
       "source_path": "manifests/bundles.catalog.v1.json",
-      "source_sha256": "497245d51191aeaa2986fa40b5e1dd05984881edda40a82fc642d2613475b9a1"
+      "source_sha256": "9c24ea11e29c2ce5dfb304c2f1fd14390fe2dbfb8efa1851234f1f6aee5525bc"
     },
     {
       "exported_path": "manifests/bundles/ellmos-agents-bundle/bundle.v1.json",
@@ -48,7 +48,7 @@
     {
       "exported_path": "manifests/bundles/ellmos-coordination-choice-bundle/bundle.v1.json",
       "source_path": "manifests/bundles/ellmos-coordination-choice-bundle/bundle.v1.json",
-      "source_sha256": "0bc6ede0c324b7cfe76af5e618314d0b2ede44737992c73d8b6beb2b6393f76f"
+      "source_sha256": "a1637cc2c1459a58498afe4efea14e86a257fbf4e6789a765a69a9b9949c987c"
     },
     {
       "exported_path": "manifests/bundles/ellmos-daily-life-bundle/bundle.v1.json",
@@ -78,7 +78,7 @@
     {
       "exported_path": "manifests/bundles/ellmos-knowledge-search-choice-bundle/bundle.v1.json",
       "source_path": "manifests/bundles/ellmos-knowledge-search-choice-bundle/bundle.v1.json",
-      "source_sha256": "f309c6072e2dc1381a1d88cbcdab1dc49fea75d24e327d637b503c02430717e9"
+      "source_sha256": "b76bd3ea2d6acec2ed8d7f28c2822bedf2efba6972963ea95ebf67327141f25a"
     },
     {
       "exported_path": "manifests/bundles/ellmos-media-production-bundle/bundle.v1.json",
@@ -88,7 +88,7 @@
     {
       "exported_path": "manifests/bundles/ellmos-memory-human-context-bundle/bundle.v1.json",
       "source_path": "manifests/bundles/ellmos-memory-human-context-bundle/bundle.v1.json",
-      "source_sha256": "65edf9d2010a034597ff5fa26675b6c0df0386698970948c1e3bfbe1861c9796"
+      "source_sha256": "cf8d1be8b0a31ef531be2295600f7c58270d76d5a1a6a2ad15421a33157d4d05"
     },
     {
       "exported_path": "manifests/bundles/ellmos-voice-media-assist-bundle/bundle.v1.json",
@@ -103,7 +103,7 @@
     {
       "exported_path": "manifests/bundles/marker/bundle.v1.json",
       "source_path": "manifests/bundles/marker/bundle.v1.json",
-      "source_sha256": "a49dca65ccb10b1d310883468cf1c05d92d64c8682753952f1f5b12d43d893c5"
+      "source_sha256": "f36cec0743fb0597f2fb82434b45b0cdcd5a3fba08bfd820c6ec0168f1b5cd4a"
     },
     {
       "exported_path": "manifests/bundles/ocean-local-bach-host/bundle.v1.json",
@@ -112,5 +112,5 @@
     }
   ],
   "reproducibility": "Deliberately free of timestamps: re-running the export against the same source commit must produce a byte-identical result, so drift is visible.",
-  "content_hash": "7ac5d726933a0357acf50d46c2f389d8e0d19a818b52a3fe8403c31657a07564"
+  "content_hash": "b7ac61f1d986ea4a259c4bfbc2ea69077982b6ff19ae49e9780aadb3394fcf1e"
 }
