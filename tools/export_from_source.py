@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Project bundle recipes from the private composition source into this repository.
 
 The source repository stays authoritative and complete. What arrives here is a
@@ -28,6 +27,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT_PATH = "contracts/github-export-projection.v1.json"
+CATALOG = "manifests/bundles.catalog.v1.json"
+BUNDLE_ID = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 # --source is required on purpose: hardcoding a checkout path would bake one
 # machine's layout into a repository meant to be readable from anywhere.
 SOURCE_ENV = "BUNDLES_SOURCE"
@@ -66,9 +67,53 @@ def canonical_hash(value: dict[str, Any]) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def _unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    value: dict[str, Any] = {}
+    for key, item in pairs:
+        if key in value:
+            raise ExportError("ambiguous JSON document with duplicate keys")
+        value[key] = item
+    return value
+
+
+def catalog_ids(document: Any) -> set[str]:
+    """The ID set, including every currently registered bundle, must be unambiguous."""
+    if not isinstance(document, dict) or document.get("schema") != "ellmos.bundles.catalog.v1":
+        raise ExportError("invalid bundle catalog")
+    entries = document.get("bundles")
+    if not isinstance(entries, list):
+        raise ExportError("invalid catalog entries")
+    ids: set[str] = set()
+    for entry in entries:
+        name = entry.get("id") if isinstance(entry, dict) else None
+        if not isinstance(name, str) or not BUNDLE_ID.fullmatch(name):
+            raise ExportError("invalid catalog bundle ID")
+        if name in ids:
+            raise ExportError(f"duplicate catalog bundle ID: {name}")
+        ids.add(name)
+    return ids
+
+
+def check_catalog(target: Path, files: dict[str, str]) -> tuple[int, int]:
+    """Compare the actual projected catalog before creating any directories or files."""
+    if CATALOG not in files:
+        raise ExportError("projection has no bundle catalog")
+    projected = catalog_ids(json.loads(files[CATALOG], object_pairs_hook=_unique_keys))
+    path = target / CATALOG
+    if not path.exists():
+        if path.is_symlink() or (path.parent / "export-receipt.v1.json").exists() or (path.parent / "bundles").exists():
+            raise ExportError("existing projection has no readable bundle catalog")
+        return 0, len(projected)
+    existing = catalog_ids(read_json(path))
+    removed = sorted(existing - projected)
+    if removed:
+        raise ExportError("export would remove registered bundles: " + ", ".join(removed))
+    return len(existing), len(projected - existing)
+
+
 def read_json(path: Path) -> dict[str, Any]:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ExportError(f"cannot read {path}: {exc}") from exc
 
@@ -210,7 +255,7 @@ def repin(values: dict[str, dict[str, Any]]) -> None:
         by_path = {p: canonical_hash(v) for p, v in values.items()}
         changed = False
 
-        def walk(node: Any) -> None:
+        def walk(node: Any, by_id: dict[str, str] = by_id, by_path: dict[str, str] = by_path) -> None:
             nonlocal changed
             if isinstance(node, dict):
                 ref, path = node.get("ref"), node.get("path")
@@ -277,10 +322,13 @@ def build(source: Path) -> dict[str, str]:
                            "source_sha256": source_sha256(src)})
 
     # Catalogue excerpt: the exported bundles only.
-    cat_rel = "manifests/bundles.catalog.v1.json"
+    cat_rel = CATALOG
     catalog = transform(read_json(source / cat_rel), rules)
+    catalog_ids(catalog)
     in_scope = set(rules.bundles)
-    catalog["bundles"] = [b for b in catalog.get("bundles", []) if b.get("id") in in_scope]
+    catalog["bundles"] = [b for b in catalog["bundles"] if b["id"] in in_scope]
+    if len(in_scope) != len(rules.bundles) or catalog_ids(catalog) != in_scope:
+        raise ExportError("export scope and projected catalog must name the same bundles exactly once")
     if isinstance(catalog.get("provenance"), dict):
         catalog["provenance"]["repository"] = rules.repository_replacement
     # bundle_classes and pillars are definitional prose about the classification,
@@ -344,16 +392,18 @@ def main() -> int:
         raise SystemExit(f"no export contract at {source / CONTRACT_PATH}")
 
     files = build(source)
+    retained, added = check_catalog(ROOT, files)
 
     drift = [rel for rel, text in files.items()
              if not (ROOT / rel).is_file()
              or (ROOT / rel).read_text(encoding="utf-8") != text]
     if args.check:
+        print(f"catalog: {retained} existing bundle IDs retained, {added} added")
         if drift:
             print("export drift:")
             for rel in sorted(drift):
                 print(f"  {rel}")
-            print("run tools/export_from_source.py to refresh")
+            print("review the differences and verify the source revision before refreshing")
             return 1
         print(f"export is current ({len(files)} files)")
         return 0

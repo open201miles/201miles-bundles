@@ -246,6 +246,12 @@ Two properties make the result checkable rather than merely asserted:
 python tools/export_from_source.py --source <path-to-source> --check
 ```
 
+The exporter compares bundle IDs before writing any file. If an ID would disappear,
+it lists the affected bundles and stops. Review the source catalog and export scope.
+For an intentional retirement, review the catalog change separately first.
+`--check` never writes files. Exit codes are 0 for an exact match, 1 for differences
+and 2 for a blocked export or invalid input. Retained IDs alone do not verify versions.
+
 ### Check the public projection offline
 
 From a checkout, Python 3.10+ is enough; no installation, network access or private
