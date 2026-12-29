@@ -283,10 +283,31 @@ def repin(values: dict[str, dict[str, Any]]) -> None:
     raise ExportError("hash re-pinning did not converge")
 
 
+def export_rules(contract: Any) -> Rules:
+    """Check the inputs used as bundle paths and in the receipt before reading recipes."""
+    scope = contract.get("export_scope") if isinstance(contract, dict) else None
+    ids = scope.get("bundles") if isinstance(scope, dict) else None
+    if not isinstance(ids, list) or not all(isinstance(item, str) and BUNDLE_ID.fullmatch(item) for item in ids):
+        raise ExportError("invalid bundle list in export scope")
+    if len(set(ids)) != len(ids):
+        raise ExportError("duplicate bundle ID in export scope")
+    rules = contract.get("strip_rules")
+    if not isinstance(rules, list) or not all(
+        isinstance(rule, dict) and all(isinstance(rule.get(key), str) and rule[key].strip()
+                                      for key in ("id", "action"))
+        for rule in rules
+    ):
+        raise ExportError("invalid strip rules in export contract")
+    try:
+        return Rules(contract)
+    except (KeyError, TypeError, AttributeError, ValueError, re.error) as exc:
+        raise ExportError("invalid strip rule parameters in export contract") from exc
+
+
 def build(source: Path) -> dict[str, str]:
     """Return the full set of files this export produces, path -> text."""
     contract = read_json(source / CONTRACT_PATH)
-    rules = Rules(contract)
+    rules = export_rules(contract)
 
     files: dict[str, str] = {}
     values: dict[str, dict[str, Any]] = {}
@@ -327,7 +348,7 @@ def build(source: Path) -> dict[str, str]:
     catalog_ids(catalog)
     in_scope = set(rules.bundles)
     catalog["bundles"] = [b for b in catalog["bundles"] if b["id"] in in_scope]
-    if len(in_scope) != len(rules.bundles) or catalog_ids(catalog) != in_scope:
+    if catalog_ids(catalog) != in_scope:
         raise ExportError("export scope and projected catalog must name the same bundles exactly once")
     if isinstance(catalog.get("provenance"), dict):
         catalog["provenance"]["repository"] = rules.repository_replacement
@@ -386,10 +407,10 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.source is None:
-        raise SystemExit(f"--source is required (or set ${SOURCE_ENV})")
+        raise ExportError(f"--source is required (or set ${SOURCE_ENV})")
     source = Path(args.source).resolve()
     if not (source / CONTRACT_PATH).is_file():
-        raise SystemExit(f"no export contract at {source / CONTRACT_PATH}")
+        raise ExportError(f"no export contract at {source / CONTRACT_PATH}")
 
     files = build(source)
     retained, added = check_catalog(ROOT, files)

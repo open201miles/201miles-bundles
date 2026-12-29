@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -100,3 +102,29 @@ def test_cli_checks_actual_projected_ids_before_reporting_drift(
     files[exporter.CATALOG] = current.read_text(encoding="utf-8")
     assert exporter.main() == 0
     assert "export is current" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("value", [
+    "no-option", "absent", "no-contract", "{}", "{", "[]",
+    '{"export_scope":{"bundles":[]}}',
+    '{"export_scope":{"bundles":null},"strip_rules":[]}',
+    '{"export_scope":{"bundles":"alpha"},"strip_rules":[]}',
+    '{"export_scope":{"bundles":[]},"strip_rules":[{}]}',
+    '{"export_scope":{"bundles":[null]},"strip_rules":[]}',
+])
+def test_bad_inputs_are_not_reported_as_ordinary_drift(tmp_path: Path, value: str) -> None:
+    source = tmp_path / "source"
+    args = [sys.executable, "-I", "-S", "-B", str(Path(exporter.__file__).resolve()), "--check"]
+    if value != "no-option":
+        args += ["--source", str(source)]
+    if value not in {"no-option", "absent"}:
+        source.mkdir()
+        if value != "no-contract":
+            contract = source / exporter.CONTRACT_PATH
+            contract.parent.mkdir(parents=True)
+            contract.write_text(value, encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if k.upper() != exporter.SOURCE_ENV.upper()}
+    proc = subprocess.run(args, cwd=tmp_path, env=env, check=False, capture_output=True, text=True, timeout=30)
+    assert proc.returncode == 2, proc.stderr
+    assert "error:" in proc.stderr and "Traceback" not in proc.stderr
+    assert not proc.stdout
