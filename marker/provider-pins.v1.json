@@ -11,16 +11,16 @@
     "marker_skill_references": 1
   },
   "gui_release": {
-    "tag": "v0.2.51",
-    "source_commit": "25f2cfe45e817ad17b5ec111d56b92132453a514",
-    "archive_sha256": "2907c99f475383beeb086ac203d5c690e59a5ca363f1a85affc18a6300cd6909",
-    "dist_manifest_sha256": "75385a5893d92e967f5f06dbe79a868dd42cd772678ad9db6a0b98c7a428e2be"
+    "tag": "v0.2.52",
+    "source_commit": "9e12e32e08e25291be9df1e610394cc0989b536e",
+    "archive_sha256": "f89fdbe13ebd138e65a96e957f15a660f1ec8caa5caaeb605bcd7a5e34fbb9a8",
+    "dist_manifest_sha256": "4748bb043135519744fa973a91b0d0cb761a72ab90d724b485466f9cbfd850b7"
   },
   "providers": [
     {
       "id": "mile201",
       "repository": "https://github.com/open201miles/mile201",
-      "commit": "20180f5ef4b00dcd18210e4ef19b1d3d38de7cee",
+      "commit": "7481180bf9d228fabe0a90f801abd8bb2b20485b",
       "scope": "public-commit",
       "required_capability": "runtime.host",
       "manifest_path": "ellmos-module.v2.json",
@@ -88,15 +88,15 @@
     {
       "id": "ellmos-system-gui",
       "repository": "https://github.com/open201miles/201miles-universal-gui",
-      "commit": "25f2cfe45e817ad17b5ec111d56b92132453a514",
+      "commit": "9e12e32e08e25291be9df1e610394cc0989b536e",
       "scope": "public-commit",
       "required_capability": "gui.static.distribution",
       "manifest_path": "ellmos-module.v2.json",
-      "manifest_sha256": "4cc4ac16788dece9c9039597bee9419dfd7abacc5d25bb095abdf7213b7e6e48",
+      "manifest_sha256": "87fe6ee92f0af75709b2de27940cdf211c359afbaa2b6c202e94aec598a42755",
       "manifest": {
         "schema": "ellmos.module.v2",
         "id": "ellmos-system-gui",
-        "version": "0.2.51",
+        "version": "0.2.52",
         "display_name": "ELLMOS System GUI",
         "category": "runtime",
         "kind": "ui",
@@ -282,7 +282,7 @@
     {
       "id": "assistant-core",
       "repository": "https://github.com/open201miles/assistant-core",
-      "commit": "c1ccdecb0fe6ab47e98c8fe0fb46bb796e1a1403",
+      "commit": "9f0b5d57f87dc40621e32fa71504a2d0308f3d73",
       "scope": "public-commit",
       "required_capability": "messages.orders",
       "manifest_path": "ellmos-module.v2.json",

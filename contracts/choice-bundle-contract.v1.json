@@ -116,12 +116,11 @@
         "artefact": "_scripts/validate_composition.py",
         "requirement": "--choice-manifest mode implementing the checks listed under acceptance.checks",
         "state": "present",
-        "note": "Added on 2026-08-08. Stack validation is unchanged; all 7 registered stacks stay green. The reference root is searched rather than assumed, so the mode also works against the OneDrive projection, whose directory depth differs."
+        "note": "Added on 2026-08-08. Stack validation is unchanged; all 7 registered stacks stay green. The reference root is searched rather than assumed, so the mode also works against a projection whose directory depth differs."
       }
     ],
     "still_open": [
-      "Component type 'bundle' remains blocked: COMPONENT_TYPES in system-explorer@b3e1986b is a closed enum without it (re-checked 2026-08-08, still HEAD). choice_bundle_refs stays the nesting carrier.",
-      "The OneDrive projection .BUNDLES still mirrors main (16 bundles, no bundle_classes). It is deliberately NOT advanced to this branch: the projection records a mirrored source commit, and pointing it at unmerged work would claim a main state that does not exist. Refreshing it belongs to the merge."
+      "Component type 'bundle' remains blocked: COMPONENT_TYPES in system-explorer@b3e1986b is a closed enum without it (re-checked 2026-08-08, still HEAD). choice_bundle_refs stays the nesting carrier."
     ]
   },
   "acceptance": {
@@ -139,5 +138,5 @@
       "choice_bundle_refs resolve to an existing manifest of catalog class choice"
     ]
   },
-  "content_hash": "43ecb86f95de4578926a91e68964bfcc5c468fc3dc36cee5fee6842e70e0365c"
+  "content_hash": "19e3a7dba0f7f35b672046dfa71e0b82eecdaff821c4078be895c507414e890e"
 }
