@@ -2,7 +2,7 @@
   "schema": "ellmos.open-ocean-export-receipt.v1",
   "id": "open-ocean-export-receipt",
   "source_repository": "private composition repository",
-  "source_commit": "721566ffed5c43fe71ee3425196fbb71f8ad8635",
+  "source_commit": "eb0ac73d532f29c2638993c131b8aee997117526",
   "export_contract": "contracts/github-export-projection.v1.json",
   "export_contract_sha256": "b9127055750fa47ebce60c57beb105d0625542b4750886375948e47eb7d0785d",
   "rules_applied": [
@@ -33,7 +33,7 @@
     {
       "exported_path": "manifests/bundles.catalog.v1.json",
       "source_path": "manifests/bundles.catalog.v1.json",
-      "source_sha256": "9c24ea11e29c2ce5dfb304c2f1fd14390fe2dbfb8efa1851234f1f6aee5525bc"
+      "source_sha256": "cbfc4b970d0ab7686d2fceda1cb2fadcea195e6279d4ce59fc15e491eba18dc2"
     },
     {
       "exported_path": "manifests/bundles/ellmos-agents-bundle/bundle.v1.json",
@@ -103,7 +103,7 @@
     {
       "exported_path": "manifests/bundles/marker/bundle.v1.json",
       "source_path": "manifests/bundles/marker/bundle.v1.json",
-      "source_sha256": "f36cec0743fb0597f2fb82434b45b0cdcd5a3fba08bfd820c6ec0168f1b5cd4a"
+      "source_sha256": "630382b2e86b0c3f2c68e449243defbe0283600a440919795d03effed91ac98c"
     },
     {
       "exported_path": "manifests/bundles/ocean-local-bach-host/bundle.v1.json",
@@ -112,5 +112,5 @@
     }
   ],
   "reproducibility": "Deliberately free of timestamps: re-running the export against the same source commit must produce a byte-identical result, so drift is visible.",
-  "content_hash": "b7ac61f1d986ea4a259c4bfbc2ea69077982b6ff19ae49e9780aadb3394fcf1e"
+  "content_hash": "60347d1bb07e842d4ccc8c67dd944c940798be2981d8ea1c0d1813af4f294348"
 }
